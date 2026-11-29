@@ -65,20 +65,83 @@ function applyGains() {
 
 // ------------------------------------------------------------ startup
 
+/**
+ * iPhones treat web-page sound like a ringtone: the ring/silent switch mutes
+ * it, even though music and videos still play. Asking for the "playback"
+ * audio session (iOS 16.4+) makes the game sound behave like media instead.
+ * Older iPhones get the classic workaround: a silent <audio> clip started
+ * inside the tap switches the page to media sound too.
+ */
+function preferMediaAudio() {
+  try {
+    if (navigator.audioSession) {
+      navigator.audioSession.type = 'playback';
+      return;
+    }
+  } catch {
+    /* not supported */
+  }
+  try {
+    const a = new Audio(silentWav());
+    a.setAttribute('playsinline', '');
+    a.play().catch(() => {});
+  } catch {
+    /* not supported */
+  }
+}
+
+/** A tenth of a second of silence as a WAV data URL (no file needed). */
+export function silentWav() {
+  const rate = 8000;
+  const n = rate / 10;
+  const buf = new ArrayBuffer(44 + n);
+  const v = new DataView(buf);
+  const str = (o, s) => [...s].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)));
+  str(0, 'RIFF');
+  v.setUint32(4, 36 + n, true);
+  str(8, 'WAVE');
+  str(12, 'fmt ');
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); // PCM
+  v.setUint16(22, 1, true); // mono
+  v.setUint32(24, rate, true);
+  v.setUint32(28, rate, true);
+  v.setUint16(32, 1, true);
+  v.setUint16(34, 8, true); // 8-bit
+  str(36, 'data');
+  v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128); // 8-bit silence is 128
+  let bin = '';
+  new Uint8Array(buf).forEach((b) => (bin += String.fromCharCode(b)));
+  return `data:audio/wav;base64,${btoa(bin)}`;
+}
+
+/** Phones only let sound (re)start during a tap, so try again on every tap. */
+function wakeOnTap() {
+  const wake = () => {
+    if (ctx && ctx.state !== 'running' && ctx.state !== 'closed' && !document.hidden) ctx.resume().catch(() => {});
+  };
+  document.addEventListener('pointerdown', wake, true);
+  document.addEventListener('keydown', wake, true);
+  document.addEventListener('touchend', wake, true);
+}
+
 /** Call from inside a user gesture (the Clock In click). */
 export function start() {
   if (started) {
-    ctx?.resume();
+    ctx?.resume().catch(() => {});
     return;
   }
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
+  preferMediaAudio();
   try {
     ctx = new AC();
   } catch {
     return;
   }
   started = true;
+  wakeOnTap();
 
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -18;
@@ -100,13 +163,14 @@ export function start() {
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
 
   applyGains();
-  ctx.resume();
+  ctx.resume().catch(() => {});
   startAmbience();
 
-  // Don't keep the office running in a background tab.
+  // Don't keep the office running in a background tab. Coming back, the
+  // resume may be refused on phones until the next tap (see wakeOnTap).
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) ctx.suspend();
-    else ctx.resume();
+    if (document.hidden) ctx.suspend().catch(() => {});
+    else ctx.resume().catch(() => {});
   });
 }
 
@@ -481,7 +545,9 @@ const EFFECTS = {
 
 /** Play a named effect. Does nothing before Clock In or if audio is unavailable. */
 export function play(name, arg) {
-  if (!ctx || ctx.state !== 'running' || !EFFECTS[name]) return;
+  // Effects only happen when the player does something, so it's safe to
+  // queue one while sound is still waking up: it plays the moment it does.
+  if (!ctx || ctx.state === 'closed' || document.hidden || !EFFECTS[name]) return;
   try {
     EFFECTS[name](arg);
   } catch (err) {
