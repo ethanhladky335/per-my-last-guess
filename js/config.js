@@ -2,7 +2,7 @@
 export const CONFIG = {
   // Local date (YYYY-MM-DD) on which Puzzle 1 goes live. A new puzzle
   // starts at each player's local midnight after that.
-  LAUNCH_DATE: '2026-11-29',
+  LAUNCH_DATE: '2026-11-28',
 
   // Public address of the game, added as the last line of the share text.
   // Leave empty to use the address the game is being played at (on a real
