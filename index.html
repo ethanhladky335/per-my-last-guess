@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Per My Last Guess</title>
+  <meta name="description" content="A daily game: guess today's pretentious corporate buzzword in six tries.">
+  <meta name="theme-color" content="#8b9097">
+
+  <!-- Icons and home screen -->
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-title" content="Last Guess">
+
+  <!-- What chat apps show when someone pastes the link.
+       tools/package.py rewrites og:image to a full address for the live site. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ethanhladky335.github.io/per-my-last-guess/">
+  <meta property="og:title" content="Per My Last Guess">
+  <meta property="og:description" content="Guess today's corporate buzzword in six tries. A new one every day.">
+  <meta property="og:image" content="https://ethanhladky335.github.io/per-my-last-guess/icons/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="632">
+  <meta property="og:image:alt" content="A pixel-art cubicle with a word game on the monitor and a clock stuck at 4:59">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/ui.js"></script>
+</head>
+<body>
+  <!-- Main screen: the office floor -->
+  <div id="lobby" class="lobby">
+    <canvas id="floor-canvas" class="floor-canvas" aria-hidden="true"></canvas>
+    <div class="lobby-ui">
+      <header class="lobby-title">
+        <h1>Per My Last Guess</h1>
+        <p id="lobby-date" class="lobby-date"></p>
+        <p id="lobby-sub" class="lobby-sub">Loading the handbook…</p>      </header>
+      <div class="lobby-actions">
+        <button type="button" id="btn-clockin" class="clockin" disabled>Clock In</button>
+        <div class="lobby-row">
+          <button type="button" id="lobby-help" class="lobby-btn">How to Play</button>
+          <button type="button" id="lobby-stats" class="lobby-btn">Stats</button>
+          <button type="button" id="lobby-sound" class="lobby-btn" aria-pressed="true">Sound: On</button>
+        </div>
+      </div>
+    </div>
+    <p id="skip-hint" class="skip-hint" hidden>Tap to skip</p>
+  </div>
+
+  <div id="cubicle" class="cubicle" hidden>
+    <!-- Above the cubicle wall: ceiling, lights, and occasionally the boss -->
+    <div class="beyond" aria-hidden="true">
+      <div class="light"></div>
+      <div class="light flicker"></div>
+      <div class="light"></div>
+      <div id="boss" class="boss"></div>
+    </div>
+    <div id="boss-hands" class="boss-hands" aria-hidden="true"></div>
+
+    <!-- Things pinned to the cubicle wall -->
+    <div class="wall-items">
+      <div class="side side-l">
+      <div id="deco-poster" class="deco poster" aria-hidden="true"><span>SYNERGY</span></div>
+      <button type="button" id="prop-cork" class="prop cork" aria-label="Stats (cork board)">
+        <span class="cork-paper chart" id="cork-chart"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="cork-paper card">STATS</span>
+        <span class="cork-paper memo"></span>
+        <span class="cork-paper pip" hidden></span>
+      </button>
+      <button type="button" id="prop-clock" class="prop wall-clock" aria-label="Wall clock: 4:59">
+        <span id="clock-face" class="clock-face">4:59</span>
+      </button>
+      </div>
+      <div class="side side-r">
+      <button type="button" id="prop-note" class="prop note-sticky" aria-label="A note from R." hidden>
+        <span>R.</span>
+      </button>
+      <button type="button" id="prop-sticky" class="prop sticky" aria-label="How to play (sticky note)">
+        <span class="sticky-q">?</span><span class="sticky-t">How to play</span>
+      </button>
+      <div id="deco-cert" class="deco cert" aria-hidden="true" hidden>
+        <span class="cert-head">CERTIFICATE</span>
+        <span class="cert-body">of Directing</span>
+        <span class="cert-seal"></span>
+      </div>
+      <div id="deco-eotm" class="deco eotm" aria-hidden="true">
+        <span class="eotm-head">EMPLOYEE OF THE MONTH</span>
+        <span class="eotm-photo"></span>
+        <span id="eotm-name" class="eotm-name">Not you</span>
+      </div>
+      </div>
+    </div>
+
+    <!-- The monitor: the whole game lives on this screen -->
+    <div id="monitor" class="monitor">
+      <div class="bezel">
+        <div class="screen">
+          <div class="titlebar">
+            <span class="tb-title">Per My Last Guess</span>
+            <span id="tb-info" class="tb-info"></span>
+            <span id="test-tag" class="tb-tag" hidden>TEST</span>
+            <button type="button" id="btn-result" class="tb-btn" hidden>Memo</button>
+            <button type="button" id="btn-clockout" class="tb-btn" aria-label="Clock out to the main screen">Clock out</button>
+          </div>
+          <main id="game" hidden>
+            <div class="board-wrap">
+              <div id="board" aria-label="Guess grid"></div>
+              <div id="toast" role="status" aria-live="polite"></div>
+            </div>
+            <div id="keyboard" aria-label="Keyboard"></div>
+          </main>
+          <section id="screen-message" class="screen-message" hidden>
+            <p id="screen-kicker" class="screen-kicker"></p>
+            <h2 id="screen-title"></h2>
+            <p id="screen-body"></p>
+          </section>
+        </div>
+        <div class="bezel-bottom"><span class="brand" aria-hidden="true">SYNERGEX 2000</span><span id="nameplate" class="nameplate" title="Your nameplate">B-6 · ______ · Intern</span><span class="led" aria-hidden="true"></span></div>
+      </div>
+      <div class="stand" aria-hidden="true"></div>
+    </div>
+
+    <!-- On the desk -->
+    <div class="desk-surface" aria-hidden="true"></div>
+    <div class="desk-items">
+      <div class="side side-l">
+      <button type="button" id="prop-speaker" class="prop speaker" aria-pressed="true" aria-label="Sound"></button>
+      <button type="button" id="deco-plant" class="prop plant" aria-label="Desk plant"></button>
+      <div id="deco-lamp" class="deco lamp" aria-hidden="true" hidden></div>
+      <button type="button" id="prop-calendar" class="prop calendar" aria-label="Puzzle">
+        <span id="cal-head" class="cal-head">PUZZLE</span>
+        <span id="cal-num" class="cal-num">–</span>
+      </button>
+      </div>
+      <div class="side side-r">
+      <button type="button" id="prop-mug" class="prop mug" aria-label="Coffee mug">
+        <span class="steam" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button type="button" id="prop-printer" class="prop printer" aria-label="Printer" disabled>
+        <span class="paper-clip" aria-hidden="true"><span class="paper"></span></span>
+      </button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="dlg-help" class="dlg-sticky" aria-labelledby="help-title">
+    <button type="button" class="dlg-close" aria-label="Close">×</button>
+    <h2 id="help-title">How to Play</h2>
+    <p>Guess today's corporate buzzword in six tries.</p>
+    <ul>
+      <li>Each guess must be a real word with the same number of letters as today's word.</li>
+      <li>After each guess, every tile gets a performance review.</li>
+    </ul>
+    <div class="key-list">
+      <div class="key-row"><span class="tile mini" data-state="approved">A</span><p><b>Approved</b>: right letter, right spot.</p></div>
+      <div class="key-row"><span class="tile mini" data-state="align">A</span><p><b>Needs Alignment</b>: in the word, wrong spot.</p></div>
+      <div class="key-row"><span class="tile mini" data-state="scope">A</span><p><b>Out of Scope</b>: no more of this letter in the word.</p></div>
+    </div>
+    <h3>Example</h3>
+    <div class="example-row" aria-label="Example guess SALES">
+      <span class="tile mini" data-state="approved">S</span>
+      <span class="tile mini" data-state="align">A</span>
+      <span class="tile mini" data-state="scope">L</span>
+      <span class="tile mini" data-state="scope">E</span>
+      <span class="tile mini" data-state="scope">S</span>
+    </div>
+    <p class="small">S is in the right spot. A is in the word but somewhere else. L and E aren't in the word, and neither is a second S.</p>
+    <p>Solve it sooner for a bigger promotion: CEO, Senior VP, Director, Manager, Associate, Intern.</p>
+    <p class="small">A new buzzword arrives every day at midnight.</p>
+  </dialog>
+
+  <dialog id="dlg-stats" class="dlg-review" aria-labelledby="stats-title">
+    <button type="button" class="dlg-close" aria-label="Close">×</button>
+    <p class="review-kicker">Confidential</p>
+    <h2 id="stats-title">Performance Review</h2>
+    <div id="stats-body"></div>
+  </dialog>
+
+  <dialog id="dlg-note" class="dlg-note" aria-labelledby="note-title">
+    <button type="button" class="dlg-close" aria-label="Close">×</button>
+    <h2 id="note-title" class="visually-hidden">A note from R.</h2>
+    <p id="note-text" class="note-text"></p>
+    <p class="note-sign">— R.</p>  </dialog>
+
+  <dialog id="dlg-sound" class="dlg-speaker" aria-labelledby="sound-title">
+    <button type="button" class="dlg-close" aria-label="Close">×</button>
+    <p class="review-kicker speaker-kicker">Facilities</p>
+    <h2 id="sound-title">Speaker Settings</h2>
+    <div class="slider-row">
+      <label for="vol-ambience">Office ambience</label>
+      <input type="range" id="vol-ambience" min="0" max="100" step="5">
+      <output id="vol-ambience-out" for="vol-ambience"></output>
+    </div>    <div class="slider-row">
+      <label for="vol-effects">Effects</label>
+      <input type="range" id="vol-effects" min="0" max="100" step="5">
+      <output id="vol-effects-out" for="vol-effects"></output>
+    </div>    <button type="button" id="btn-mute" class="btn btn-mute" aria-pressed="false">Mute all</button>  </dialog>
+
+  <dialog id="dlg-result" aria-labelledby="result-title">
+    <button type="button" class="dlg-close" aria-label="Close">×</button>
+    <div id="result-body"></div>
+  </dialog>
+</body>
+</html>
