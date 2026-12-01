@@ -467,17 +467,59 @@ export function setClock(text) {
   $('#prop-clock').setAttribute('aria-label', `Wall clock: ${text}`);
 }
 
-/** 5:00, at last. Then, not. */
-export async function clockStrikesFive(ms = 2600) {
+/** How long the 5:00 moment lasts, start to snap-back. */
+export const FIVE_MS = 6000;
+
+/**
+ * 5:00, at last. Then, not. About six seconds: the lights die one by one,
+ * the dark creeps in around the monitor, a heartbeat, the screen glitches and
+ * someone asks if you're still here. Then a tick and it's 4:59 again.
+ * `fx` gets called at each beat so the caller can play the matching sound.
+ * Resolves false if the moment was already playing.
+ */
+export async function clockStrikesFive(fx = {}) {
   const clock = $('#prop-clock');
-  if (clock.classList.contains('five')) return;
+  if (clock.classList.contains('five')) return false;
+  const body = document.body;
+  const monitor = $('#monitor');
+  const ghost = $('#screen-ghost');
+  const lights = [...document.querySelectorAll('.beyond .light')];
+  const timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+
   setClock('5:00');
   clock.classList.add('five');
-  document.body.classList.add('after-hours');
-  await new Promise((r) => setTimeout(r, ms));
-  document.body.classList.remove('after-hours');
+  body.classList.add('after-hours');
+
+  // Lights out, far end first.
+  [2, 0, 1].forEach((i, n) => {
+    at(500 + n * 550, () => {
+      lights[i]?.classList.add('dying');
+      fx.lightOut?.();
+    });
+    at(920 + n * 550, () => lights[i]?.classList.replace('dying', 'dead'));
+  });
+  // A heartbeat in the dark.
+  for (let ms = 2100; ms < 5000; ms += 820) at(ms, () => fx.beat?.());
+  at(2500, () => monitor.classList.add('glitch'));
+  at(3700, () => ghost.classList.add('show'));
+  at(3950, () => ghost.classList.remove('show'));
+  // Dead silence, then the snap.
+  at(5100, () => {
+    monitor.classList.remove('glitch');
+    fx.silence?.();
+  });
+  await new Promise((r) => at(FIVE_MS - 300, r));
+
+  body.classList.add('snap-back');
+  body.classList.remove('after-hours');
+  lights.forEach((l) => l.classList.remove('dying', 'dead'));
   clock.classList.remove('five');
   setClock('4:59');
+  fx.snap?.();
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  body.classList.remove('snap-back');
+  return true;
 }
 
 export function setNote(visible, unread) {

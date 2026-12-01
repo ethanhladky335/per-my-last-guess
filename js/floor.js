@@ -46,7 +46,6 @@ const SEATED = [
 }));
 
 const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-const easeIn = (t) => t * t * t;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const zoomLerp = (a, b, t) => a * (b / a) ** t;
@@ -276,12 +275,11 @@ function drawCubicle(c, x, y, { target, occupied, rand, screen, gold }) {
   }
   if (rand() < 0.4) rect(c, x + 11, y + 8, 3, 3, '#4f8a3c');
 
-  // Empty chair
-  if (!occupied) {
-    const cx = target ? x + 24 : x + 18;
-    rect(c, cx, y + 10, 8, 6, '#2f3238');
-    rect(c, cx + 1, y + 11, 6, 1, '#45484f');
-  }
+  // Chair. Seated coworkers hide it; it shows round their legs when they stand.
+  const cx = target ? x + 24 : x + 18;
+  rect(c, cx, y + 10, 8, 6, '#2f3238');
+  rect(c, cx + 1, y + 11, 6, 1, '#45484f');
+  if (occupied) rect(c, cx + 3, y + 15, 2, 1, '#1f2126'); // the post under the seat
 
   // Front partition
   rect(c, x, y + DEPTH, CW, FRONT_H, '#8b9097');
@@ -335,6 +333,8 @@ function drawSeated(c, p, t, o = {}) {
   c.clip();
   const hx = x + 20;
   const hy = y + 4 - rise + bob;
+  // Standing up: legs reach back down to the chair, so the body never floats.
+  if (rise > 0) rect(c, x + 19, hy + 15, 6, y + DEPTH - (hy + 15), '#3b4252');
   shirt(c, x + 16, hy + 6, 12, 10, p.shirt, o.casual, p.col + p.row);
   if (arms) {
     rect(c, x + 15, hy - 3, 2, 10, p.shirt);
@@ -499,6 +499,9 @@ export class Floor {
     if (now < this.stareUntil) return false;
     this.stareUntil = now + ms;
     this.frozenAt = (now - this.t0) / 1000;
+    // When the stare ends, everyone carries on from where they froze rather
+    // than jumping ahead to where they'd have been.
+    this.t0 += ms;
     return true;
   }
 
@@ -553,36 +556,28 @@ export class Floor {
     const from = this.lastCam || this.cam || this.idleCamera(t);
     const to = this.idleCamera(t + ms / 1000);
     return new Promise((resolve) => {
-      this.flight = {
-        start: performance.now(),
-        glideMs: ms,
-        dropMs: 0,
-        from,
-        mid: to,
-        to,
-        returnToIdle: true,
-        resolve,
-      };
+      this.flight = { start: performance.now(), ms, from, to, pos: easeInOut, zoom: easeInOut, returnToIdle: true, resolve };
     });
   }
 
-  /** Fly to the player's cubicle. Resolves when the camera lands. */
+  /**
+   * Fly to the player's cubicle in one unbroken move: the camera glides over
+   * while zooming gently, then dives in faster and faster. Resolves on landing.
+   */
   flyToDesk() {
     const t = (performance.now() - this.t0) / 1000;
     const from = this.lastCam || this.cam || this.idleCamera(t);
-    const tx = COLS[TARGET.col] + CW / 2;
-    const ty = ROW_Y[TARGET.row] + 7;
     const cw = this.canvas.width;
     const ch = this.canvas.height;
-    const endZ = Math.max(cw / 30, ch / 20);
+    const to = { x: COLS[TARGET.col] + CW / 2, y: ROW_Y[TARGET.row] + 7, z: Math.max(cw / 30, ch / 20) };
     return new Promise((resolve) => {
       this.flight = {
         start: performance.now(),
-        glideMs: 1000,
-        dropMs: 650,
+        ms: 1650,
         from,
-        mid: { x: tx, y: ty - 2, z: Math.max(from.z * 1.7, Math.min(endZ, from.z * 2.4)) },
-        to: { x: tx, y: ty, z: endZ },
+        to,
+        pos: (u) => easeInOut(Math.min(1, u / 0.8)), // over the desk by 80%
+        zoom: (u) => u ** 2.4, // slow at first, then the dive
         resolve,
       };
     });
@@ -600,14 +595,10 @@ export class Floor {
   cameraAt(now, t) {
     const f = this.flight;
     if (!f) return this.idleCamera(t);
-    const e = now - f.start;
-    if (e < f.glideMs) {
-      const k = easeInOut(e / f.glideMs);
-      return { x: lerp(f.from.x, f.mid.x, k), y: lerp(f.from.y, f.mid.y, k), z: zoomLerp(f.from.z, f.mid.z, k) };
-    }
-    const k = f.dropMs ? Math.min(1, (e - f.glideMs) / f.dropMs) : 1;
-    const cam = { x: lerp(f.mid.x, f.to.x, k), y: lerp(f.mid.y, f.to.y, k), z: zoomLerp(f.mid.z, f.to.z, easeIn(k)) };
-    if (k >= 1) {
+    const u = Math.min(1, Math.max(0, (now - f.start) / f.ms));
+    const p = f.pos(u);
+    const cam = { x: lerp(f.from.x, f.to.x, p), y: lerp(f.from.y, f.to.y, p), z: zoomLerp(f.from.z, f.to.z, f.zoom(u)) };
+    if (u >= 1) {
       this.flight = null;
       this.cam = f.returnToIdle ? null : f.to; // stay landed, or resume drifting
       f.resolve();
@@ -645,7 +636,7 @@ export class Floor {
     // Compose the world: scenery, then everything that moves, back to front.
     const c = this.wctx;
     c.drawImage(this.staticLayer, 0, 0);
-    drawLights(c, t, m.night);
+    drawLights(c, t, m.night || stare);
     if (stare) drawClock(c, '5:00', '#7dff8a');
     if (cooler) drawCoolerScene(c, t, coolerLook);
     const row = (r) => seated.filter((p) => p.row === r).forEach((p) => drawSeated(c, p, t, look));

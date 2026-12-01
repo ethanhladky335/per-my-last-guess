@@ -6,6 +6,7 @@ import { Floor } from './floor.js';
 import * as Sound from './audio.js';
 import * as Story from './story.js';
 import { renderShareCard } from './sharecard.js';
+import { encodeSave, decodeSave, inAppBrowser } from './transfer.js';
 
 const $ = (sel) => document.querySelector(sel);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -123,7 +124,8 @@ async function init() {
     return;
   }
 
-  state.total = words.length;
+  state.words = words;
+  state.total = Math.max(...words.map((w) => w.puzzle));
   state.todayPuzzle = L.puzzleNumberFor(CONFIG.LAUNCH_DATE);
   let puzzle = state.todayPuzzle;
   const dayParam = new URLSearchParams(location.search).get('day');
@@ -147,7 +149,7 @@ async function init() {
     readyLobby(`Onboarding begins in ${days} day${days === 1 ? '' : 's'}`);
     return;
   }
-  if (puzzle > words.length) {
+  if (puzzle > state.total) {
     // The end of the story: the clock finally says 5:00, and the note was yours.
     extras.finale = true;
     applyTimeOfDay();
@@ -159,20 +161,53 @@ async function init() {
     return;
   }
 
-  const entry = words.find((w) => w.puzzle === puzzle);
   state.puzzle = puzzle;
+  state.dayEntries = words.filter((w) => w.puzzle === puzzle);
+  Scene.setCalendar(String(puzzle), `Desk calendar: puzzle number ${puzzle}`);
+
+  // Days 1-2 had one word. From day 3 you pick an assignment, and the choice
+  // is saved the moment you make it, so a reload can't switch it.
+  const saved = loadProgress();
+  const single = state.dayEntries.find((e) => e.tier === 'single');
+  let chosen = single || state.dayEntries.find((e) => saved && e.tier === saved.tier);
+  // Someone who played today on the old one-word version: their word is
+  // the one with the same length (on the switch-over day, CODIFY is Easy).
+  if (!chosen && saved?.tier === 'legacy' && saved.guesses.length) {
+    chosen = state.dayEntries.find((e) => e.letters === saved.guesses[0].length);
+  }
+  if (chosen) {
+    startAssignment(chosen, saved);
+  } else {
+    showPicker();
+    Scene.setMug(CONFIG.MAX_GUESSES);
+    Scene.setPrinter('playing');
+  }
+
+  applyCareer();
+  applyStory();
+  readyLobby(lobbySubtitle());
+}
+
+// ---------------------------------------------------------------- assignments
+
+/** Set up the board for one word: the day's single word or the chosen assignment. */
+function startAssignment(entry, saved = null) {
   state.entry = entry;
+  state.tier = entry.tier;
   state.answer = entry.word.toUpperCase();
   state.len = state.answer.length;
-  state.dictReady = loadDictionary(state.len, words);
+  state.dictReady = loadDictionary(state.len, state.words);
+  state.guesses = [];
+  state.status = 'playing';
+  if (saved && (saved.tier === entry.tier || saved.tier === 'legacy')) restoreGuesses(saved);
 
-  restoreProgress();
-  $('#tb-info').textContent = `${state.len} letters`;
-  Scene.setCalendar(String(puzzle), `Desk calendar: puzzle number ${puzzle}`);
+  const label = L.TIERS[state.tier]?.label;
+  $('#tb-info').textContent = label ? `${label} · ${state.len} letters` : `${state.len} letters`;
   buildBoard();
   buildKeyboard();
   renderAll();
   syncScene();
+  $('#picker').hidden = true;
   $('#game').hidden = false;
 
   if (state.status !== 'playing') {
@@ -180,10 +215,55 @@ async function init() {
     $('#btn-result').hidden = false;
     $('#btn-result').textContent = state.status === 'won' ? 'Memo' : 'Invite';
   }
+}
 
-  applyCareer();
-  applyStory();
-  readyLobby(lobbySubtitle());
+/** Today's three folders on the monitor. */
+function showPicker() {
+  const list = $('#picker-list');
+  list.innerHTML = '';
+  for (const tier of L.TIER_ORDER) {
+    const entry = state.dayEntries.find((e) => e.tier === tier);
+    if (!entry) continue;
+    const t = L.TIERS[tier];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `folder folder-${tier}`;
+    btn.innerHTML = `
+      <span class="folder-tab">${t.label}</span>
+      <span class="folder-letters">${entry.letters} letters</span>
+      <span class="folder-pay">×${t.mult} points</span>`;
+    btn.setAttribute('aria-label', `${t.label}: ${entry.letters} letters, ${t.mult} times points`);
+    btn.addEventListener('click', (e) => {
+      if (e.detail > 0) e.currentTarget.blur();
+      confirmPick(tier);
+    });
+    list.appendChild(btn);
+  }
+  $('#picker-confirm').hidden = true;
+  $('#picker-list').hidden = false;
+  $('#game').hidden = true;
+  $('#picker').hidden = false;
+}
+
+function confirmPick(tier) {
+  const t = L.TIERS[tier];
+  Sound.play('paper');
+  $('#picker-question').textContent = `Take the ${t.label} assignment? The other two lock until tomorrow.`;
+  $('#picker-list').hidden = true;
+  $('#picker-confirm').hidden = false;
+  $('#picker-yes').onclick = () => {
+    const entry = state.dayEntries.find((e) => e.tier === tier);
+    state.tier = tier;
+    state.guesses = [];
+    saveProgress(); // locks the choice in, even across reloads
+    Sound.play('stamp', 'approved');
+    startAssignment(entry);
+    $('#lobby-sub').textContent = lobbySubtitle();
+  };
+  $('#picker-no').onclick = () => {
+    $('#picker-confirm').hidden = true;
+    $('#picker-list').hidden = false;
+  };
 }
 
 // ---------------------------------------------------------------- career and story
@@ -217,7 +297,11 @@ function applyStory() {
   const notes = Story.notesUnlocked(daysPlayed());
   const read = load('settings', {}).notesRead || 0;
   Scene.setNote(notes.length > 0, notes.length > read);
-  Scene.setPip(!state.test && state.status === 'lost');
+  Scene.setPip(!state.test && currentStats().pip);
+}
+
+function hasUnreadNote() {
+  return Story.notesUnlocked(daysPlayed()).length > (load('settings', {}).notesRead || 0);
 }
 
 function openNote() {
@@ -255,7 +339,8 @@ function onFloorClick(e) {
   if (hit === 'clock' && floor.strikeFive()) {
     Sound.play('tick');
     Sound.hush(2200);
-    setTimeout(() => Sound.play('tick'), 2200);
+    Sound.play('drone', 2100);
+    setTimeout(() => Sound.play('snapBack'), 2200);
   } else if (hit === 'cooler') {
     floor.coolerStare();
   }
@@ -263,10 +348,15 @@ function onFloorClick(e) {
 
 async function onDeskClock() {
   if (extras.finale) return toast('It is 5:00. It will always be 5:00 now.');
+  if (document.body.classList.contains('after-hours')) return;
   Sound.play('tick');
-  Sound.hush(2600);
-  await Scene.clockStrikesFive(2600);
-  Sound.play('tick');
+  Sound.hush(Scene.FIVE_MS);
+  Sound.play('drone', Scene.FIVE_MS - 900);
+  await Scene.clockStrikesFive({
+    lightOut: () => Sound.play('lightOff'),
+    beat: () => Sound.play('heartbeat'),
+    snap: () => Sound.play('snapBack'),
+  });
 }
 
 function onMug() {
@@ -329,6 +419,8 @@ function secretReaction(guess) {
 
 function lobbySubtitle() {
   const label = state.test ? `Test puzzle #${state.puzzle}` : `Puzzle #${state.puzzle}`;
+  if (!state.answer) return `${label} · Pick an assignment`;
+  const tier = L.TIERS[state.tier]?.label;
   const verdict =
     state.status === 'won'
       ? `Clocked out as ${L.titleFor(true, state.guesses.length)}`
@@ -337,7 +429,7 @@ function lobbySubtitle() {
         : state.guesses.length
           ? `${CONFIG.MAX_GUESSES - state.guesses.length} tries left`
           : `${state.len} letters`;
-  return `${label} · ${verdict}`;
+  return tier ? `${label} · ${tier} · ${verdict}` : `${label} · ${verdict}`;
 }
 
 function readyLobby(subtitle) {
@@ -355,6 +447,9 @@ async function clockIn() {
   const lobby = $('#lobby');
   const cubicle = $('#cubicle');
   lobby.classList.add('leaving');
+  // Lay out and paint the cubicle now, hidden under the floor, so revealing
+  // it at the end of the flight doesn't stall a frame.
+  cubicle.hidden = false;
 
   let skipped = false;
   if (!reduceMotion.matches) {
@@ -370,7 +465,6 @@ async function clockIn() {
     $('#skip-hint').hidden = true;
   }
 
-  cubicle.hidden = false;
   if (!reduceMotion.matches && !skipped) cubicle.classList.add('arriving');
   if (skipped) lobby.classList.add('fast');
   lobby.classList.add('fade-out');
@@ -414,8 +508,11 @@ function arriveAtDesk() {
   if (!settings.seenHowTo) {
     openDialog('#dlg-help');
     save('settings', { ...settings, seenHowTo: true });
-  } else if (state.puzzle && state.status !== 'playing') {
+  } else if (state.answer && state.status !== 'playing') {
     openResult();
+  } else if (hasUnreadNote()) {
+    Scene.setNote(true, true);
+    setTimeout(() => toast('R. left you a note.', 2400), 400);
   }
 }
 
@@ -451,10 +548,16 @@ function progressKey() {
   return state.test ? [`test:${state.puzzle}`, 'session'] : ['progress', 'local'];
 }
 
-function restoreProgress() {
+/** Today's saved progress, if any: { puzzle, tier, guesses }. */
+function loadProgress() {
   const [key, kind] = progressKey();
   const saved = load(key, null, kind);
-  if (!saved || saved.puzzle !== state.puzzle || !Array.isArray(saved.guesses)) return;
+  if (!saved || saved.puzzle !== state.puzzle || !Array.isArray(saved.guesses)) return null;
+  // Saves from before assignments existed have no tier.
+  return { ...saved, tier: saved.tier || 'legacy' };
+}
+
+function restoreGuesses(saved) {
   const guesses = saved.guesses
     .filter((g) => typeof g === 'string' && g.length === state.len)
     .map((g) => g.toUpperCase())
@@ -465,7 +568,7 @@ function restoreProgress() {
 
 function saveProgress() {
   const [key, kind] = progressKey();
-  save(key, { puzzle: state.puzzle, guesses: state.guesses }, kind);
+  save(key, { puzzle: state.puzzle, tier: state.tier, guesses: state.guesses }, kind);
 }
 
 function statusFor(guesses) {
@@ -475,13 +578,24 @@ function statusFor(guesses) {
 }
 
 function currentStats() {
-  return { ...L.emptyStats(), ...load('stats', {}) };
+  const saved = load('stats', {});
+  const s = { ...L.emptyStats(), ...saved };
+  // Older saves have no stored points: work them out from past wins.
+  if (typeof saved.points !== 'number') s.points = L.careerPoints(saved);
+  return s;
 }
 
 function recordStats() {
-  const next = L.recordResult(currentStats(), state.puzzle, state.status === 'won', state.guesses.length);
+  const next = L.recordResult(currentStats(), state.puzzle, state.status === 'won', state.guesses.length, state.tier);
   save('stats', next);
   Scene.setCorkChart(next.dist);
+  return next;
+}
+
+/** What today's result did to your career, if it has been recorded. */
+function todaysEvent() {
+  const s = currentStats();
+  return !state.test && s.lastRecordedPuzzle === state.puzzle ? s.lastEvent || null : null;
 }
 
 // ---------------------------------------------------------------- board
@@ -674,7 +788,7 @@ function onPhysicalKey(e) {
 }
 
 function pressKey(k) {
-  if (!state.puzzle || !state.atDesk || state.status !== 'playing' || state.busy) return;
+  if (!state.answer || !state.atDesk || state.status !== 'playing' || state.busy) return;
   if (k === 'ENTER') {
     emit('key', { key: k });
     return submitGuess();
@@ -803,6 +917,10 @@ function bindChrome() {
   });
   renderSound();
   bindSoundPanel();
+  $('#stats-body').addEventListener('click', onStatsAction);
+  showInAppNote();
+  // Ask the browser not to clear our saves when space runs low (it may say no).
+  navigator.storage?.persist?.().catch(() => {});
 
   const click = (sel, fn) =>
     $(sel).addEventListener('click', (e) => {
@@ -911,9 +1029,122 @@ function openStats() {
         .join('')}
     </div>
     ${state.test ? '<p class="small">Test puzzles never count toward stats.</p>' : ''}
+    ${workHistory(stats)}
     ${storyBoard()}
+    ${moveDesks()}
   `;
   openDialog('#dlg-stats');
+}
+
+/** Every recorded day, newest first. */
+function workHistory(stats) {
+  const log = Array.isArray(stats.history) ? stats.history : [];
+  const earlier = Math.max(0, stats.played - log.length);
+  if (!log.length && !earlier) return '';
+  const rows = log
+    .slice()
+    .reverse()
+    .map((h) => {
+      const tier = L.TIERS[h.t]?.label;
+      const result = h.w ? `${L.titleFor(true, h.g)} · ${h.g}/${CONFIG.MAX_GUESSES}` : 'Taken offline';
+      const outcome = h.w ? `+${h.pts}` : h.d ? `Demoted: ${h.d}` : '0';
+      return `<li class="${h.w ? 'won' : 'lost'}"><span class="h-day">#${h.p}</span><span class="h-what">${tier ? `${tier} · ` : ''}${escapeHtml(result)}</span><span class="h-pts">${escapeHtml(outcome)}</span></li>`;
+    })
+    .join('');
+  return `
+    <h3>Work history</h3>
+    <ol class="history">${rows}</ol>
+    ${earlier ? `<p class="small">Plus ${earlier} earlier day${earlier === 1 ? '' : 's'}, from before this log started.</p>` : ''}`;
+}
+
+/** Copy your career to another browser or device, or bring one in. */
+function moveDesks() {
+  const app = inAppBrowser();
+  return `
+    <h3>Moving desks?</h3>
+    <p class="small">Your career is saved in this browser only.${app ? ` <b>${app}'s built-in browser can forget it</b>, so copy your code now and open the game in Safari or Chrome.` : ''} To play somewhere else, copy your save code and use it there.</p>
+    <div class="transfer-actions">
+      <button type="button" class="btn secondary" data-act="copy-save">Copy my code</button>
+      <button type="button" class="btn secondary" data-act="use-save">Use a code</button>
+    </div>
+    <div id="save-use" class="transfer-use" hidden>
+      <label for="save-input" class="small">Paste a code (it starts with PMLG1-)</label>
+      <textarea id="save-input" rows="3" spellcheck="false" autocomplete="off"></textarea>
+      <button type="button" class="btn" data-act="check-save">Load it</button>
+      <div id="save-confirm" hidden>
+        <p id="save-question"></p>
+        <div class="picker-actions">
+          <button type="button" class="btn" data-act="apply-save">Replace</button>
+          <button type="button" class="btn secondary" data-act="cancel-save">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <p id="save-msg" class="small save-msg" role="status"></p>`;
+}
+
+/** Snapchat, Instagram and friends open links in their own browser, which can wipe saves. */
+function showInAppNote() {
+  const app = inAppBrowser();
+  const note = $('#inapp-note');
+  if (!app || !note) return;
+  note.querySelector('span').textContent = `You're in ${app}'s built-in browser, which can forget your career. Open this page in Safari or Chrome from the ⋯ menu. Played here already? Tap Stats → Copy my code first.`;
+  note.hidden = false;
+  note.querySelector('button').addEventListener('click', () => (note.hidden = true));
+}
+
+let pendingSave = null;
+
+function currentSave() {
+  return { stats: load('stats', null), progress: load('progress', null), settings: load('settings', null) };
+}
+
+function describeCareer(stats) {
+  const s = { ...L.emptyStats(), ...(stats || {}) };
+  const pts = typeof s.points === 'number' ? s.points : L.careerPoints(s);
+  const days = `${s.played} day${s.played === 1 ? '' : 's'}`;
+  return `${L.careerInfo(pts).rank}, ${pts} pts, ${days} played`;
+}
+
+async function onStatsAction(e) {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const msg = $('#save-msg');
+  const act = btn.dataset.act;
+  if (act === 'copy-save') {
+    const code = encodeSave(currentSave());
+    if (await copyText(code)) {
+      msg.textContent = 'Code copied. On the other device: Stats → Use a code, then paste it.';
+    } else {
+      // Couldn't reach the clipboard: show the code so it can be copied by hand.
+      $('#save-use').hidden = false;
+      $('#save-input').value = code;
+      $('#save-input').select();
+      msg.textContent = 'Copy this code by hand (it is already selected).';
+    }
+  } else if (act === 'use-save') {
+    $('#save-use').hidden = false;
+    $('#save-input').focus();
+    msg.textContent = '';
+  } else if (act === 'check-save') {
+    pendingSave = decodeSave($('#save-input').value);
+    if (!pendingSave) {
+      $('#save-confirm').hidden = true;
+      msg.textContent = "That isn't a save code. Make sure you copied all of it.";
+      return;
+    }
+    $('#save-question').textContent = `Replace this browser's career (${describeCareer(load('stats', null))}) with the one in the code (${describeCareer(pendingSave.stats)})?`;
+    $('#save-confirm').hidden = false;
+    msg.textContent = '';
+  } else if (act === 'cancel-save') {
+    pendingSave = null;
+    $('#save-confirm').hidden = true;
+  } else if (act === 'apply-save' && pendingSave) {
+    save('stats', pendingSave.stats);
+    save('progress', pendingSave.progress ?? null);
+    if (pendingSave.settings) save('settings', pendingSave.settings);
+    msg.textContent = 'Career restored. Reloading…';
+    setTimeout(() => location.reload(), 600);
+  }
 }
 
 /** Career progress, for the top of the performance review. */
@@ -926,16 +1157,18 @@ function careerBlock() {
       <p class="career-rank">${escapeHtml(c.rank)} <span class="small">· ${c.points} pts</span></p>
       <div class="career-bar" role="img" aria-label="${Math.round(c.progress * 100)}% of the way to the next rank"><i style="width:${Math.round(c.progress * 100)}%"></i></div>
       <p class="career-next small">${next}.</p>
+      ${currentStats().pip ? '<p class="pip-badge">On a PIP: miss your next assignment and you\'ll be demoted.</p>' : ''}
     </div>`;
 }
 
-/** The cork board: today's PIP and every note from R. so far. */
+/** The cork board: the PIP if you're on one, and every note from R. so far. */
 function storyBoard() {
   const notes = Story.notesUnlocked(daysPlayed());
-  const pip = !state.test && state.status === 'lost';
+  const pip = !state.test && currentStats().pip;
   if (!notes.length && !pip) return '';
   return `
     <h3>Pinned to the cork board</h3>
+    <p class="small">Notes from R.: ${notes.length} of ${Story.NOTES.length}</p>
     <div class="notes-list">
       ${pip ? `<p class="pip-note">${escapeHtml(Story.PIP)}</p>` : ''}
       ${notes
@@ -946,8 +1179,30 @@ function storyBoard() {
     </div>`;
 }
 
+/** Points earned today, where your career stands, and any PIP news. */
+function resultCareer(won, n) {
+  const t = L.TIERS[state.tier];
+  const pts = L.pointsFor(won, n, state.tier);
+  const c = careerNow();
+  const ev = todaysEvent();
+  const bonus = t?.label ? ` (${t.label} ×${t.mult})` : '';
+  let status = '';
+  if (ev?.demotedTo) status = `Second miss on a PIP: you've been demoted to ${ev.demotedTo}.`;
+  else if (ev?.atFloor) status = "Second miss on a PIP, but there's nothing below Intern. HR is looking into it.";
+  else if (ev?.pip === 'started') status = "You're on a PIP. Miss your next assignment and you'll be demoted.";
+  else if (ev?.pip === 'cleared') status = 'PIP closed. Nice recovery.';
+  const next = c.next ? `${c.toNext} to ${c.next}` : 'top of the org chart';
+  return `
+    <div class="result-career${status && !won ? ' warn' : ''}">
+      <p class="rc-points">+${pts} pts${bonus}${state.test ? ' · test, not counted' : ''}</p>
+      <div class="career-bar" aria-hidden="true"><i style="width:${Math.round(c.progress * 100)}%"></i></div>
+      <p class="rc-rank">${escapeHtml(c.rank)} · ${c.points} pts · ${next}</p>
+      ${status ? `<p class="rc-status">${status}</p>` : ''}
+    </div>`;
+}
+
 function openResult() {
-  if (!state.puzzle || state.status === 'playing') return;
+  if (!state.answer || state.status === 'playing') return;
   const won = state.status === 'won';
   const n = state.guesses.length;
   const title = L.titleFor(won, n);
@@ -989,6 +1244,7 @@ function openResult() {
     <p>Effective immediately, you are promoted to</p>
     <p class="stamp">${escapeHtml(title)}</p>
     <p class="small">You solved today's buzzword in ${n}/${CONFIG.MAX_GUESSES}. Please do not let this go to your head.</p>
+    ${resultCareer(true, n)}
     ${rankUp}
     ${wordBlock}`
     : `
@@ -1001,7 +1257,7 @@ function openResult() {
         <dt>Organizer</dt><dd>${organizer}</dd>
         <dt>Result</dt><dd>X/${CONFIG.MAX_GUESSES}</dd>
       </dl>
-      ${rankUp}
+      ${resultCareer(false, n)}
       ${wordBlock}
     </div>`;
   $('#btn-share').addEventListener('click', share);
@@ -1018,6 +1274,7 @@ async function share() {
     won: state.status === 'won',
     maxGuesses: CONFIG.MAX_GUESSES,
     url: shareUrl(),
+    tier: state.tier,
   });
   const ok = await copyText(text);
   emit('share', { ok });
@@ -1036,6 +1293,7 @@ async function shareCard() {
       won: state.status === 'won',
       maxGuesses: CONFIG.MAX_GUESSES,
       url: shareUrl(),
+      tier: state.tier,
     };
     const blob = await renderShareCard({ ...opts, rank: careerNow().rank });
     if (!blob) throw new Error('no image');

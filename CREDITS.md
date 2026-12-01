@@ -5,9 +5,16 @@ Everything not listed here (code, art and sound) is original to this project.
 ## Font
 
 **Pixelify Sans**, Copyright 2021 The Pixelify Sans Project Authors
-- File: `fonts/PixelifySans.ttf`
-- Source: https://github.com/google/fonts/tree/main/ofl/pixelifysans (upstream: https://github.com/eifetx/Pixelify-Sans)
+- Files: `fonts/PixelifySans-PMLG-Regular.ttf`, `fonts/PixelifySans-PMLG-Bold.ttf`
+- Modified: cut into static Regular and Bold, with the capitals Z, F, H, J,
+  L, C, B and G redrawn for legibility (`tools/patch_font.py`), and renamed
+  "Pixelify Sans PMLG"
+- Used for: tiles, keys, buttons, titles and the share card
+- Source: https://github.com/eifetx/Pixelify-Sans
 - License: SIL Open Font License 1.1, full text in `fonts/OFL.txt`
+
+Longer text (memos, notes, How to Play) uses each device's built-in system
+font, so nothing extra is bundled for it.
 
 ## Word list
 

@@ -91,12 +91,27 @@ export function titleFor(won, guessCount) {
 
 const SQUARES = { [APPROVED]: '🟦', [ALIGN]: '🟧', [SCOPE]: '⬜' };
 
-/** Share text: puzzle number, title, score and squares. Never the answer. */
-export function shareText({ puzzle, guesses, answer, won, maxGuesses = 6, url = '' }) {
+// ------------------------------------------------------------ assignments
+
+/**
+ * Each day (from day 3) offers three assignments. You take one; harder ones
+ * multiply the career points you earn. Days 1-2 had a single word.
+ */
+export const TIERS = {
+  single: { label: '', mult: 1 },
+  easy: { label: 'Easy', mult: 1, range: '4–6' },
+  standard: { label: 'Standard', mult: 1.5, range: '7–8' },
+  executive: { label: 'Executive', mult: 2, range: '9–10' },
+};
+export const TIER_ORDER = ['easy', 'standard', 'executive'];
+
+/** Share text: puzzle number, title, score, assignment and squares. Never the answer. */
+export function shareText({ puzzle, guesses, answer, won, maxGuesses = 6, url = '', tier = 'single' }) {
   const score = won ? `${guesses.length}/${maxGuesses}` : `X/${maxGuesses}`;
+  const label = TIERS[tier]?.label;
   const lines = [
     `Per My Last Guess #${puzzle}`,
-    `${titleFor(won, guesses.length)} · ${score}`,
+    `${titleFor(won, guesses.length)} · ${score}${label ? ` · ${label}` : ''}`,
     ...guesses.map((g) => scoreGuess(g, answer).map((s) => SQUARES[s]).join('')),
   ];
   if (url) lines.push(url);
@@ -112,27 +127,72 @@ export function emptyStats() {
     lastWonPuzzle: null,
     lastRecordedPuzzle: null,
     dist: [0, 0, 0, 0, 0, 0], // wins on guess 1..6
+    points: 0, // career points
+    pip: false, // on a Performance Improvement Plan
+    demotions: 0,
+    tiers: { easy: 0, standard: 0, executive: 0 }, // assignments taken
+    history: [], // one entry per recorded day: { p: puzzle, t: tier, w: won, g: guesses, pts }
   };
 }
 
 /**
- * Record a finished puzzle. Returns a new stats object. A puzzle is only
- * counted once. The streak continues only if the previous puzzle was won.
+ * Record a finished puzzle. Returns new stats, plus `lastEvent` describing
+ * what happened to your career: points earned, PIP started or cleared, or a
+ * demotion. A puzzle is only counted once. The streak continues only if the
+ * previous puzzle was won.
+ *
+ * PIP rules: a miss puts you on a Performance Improvement Plan. A second
+ * miss while on it drops you to the bottom of the rank below. A win clears it.
  */
-export function recordResult(stats, puzzle, won, guessCount) {
-  const s = { ...emptyStats(), ...stats, dist: [...(stats?.dist || emptyStats().dist)] };
+export function recordResult(stats, puzzle, won, guessCount, tier = 'single') {
+  const before = stats || {};
+  const s = {
+    ...emptyStats(),
+    ...before,
+    dist: [...(before.dist || emptyStats().dist)],
+    tiers: { ...emptyStats().tiers, ...(before.tiers || {}) },
+    history: Array.isArray(before.history) ? [...before.history] : [],
+  };
+  // Saves from before career points were stored: work them out from past wins.
+  if (typeof before.points !== 'number') s.points = careerPoints(before);
   if (s.lastRecordedPuzzle === puzzle) return s;
+
+  const event = { points: 0, pip: null, demotedTo: null, atFloor: false };
   s.played += 1;
   s.lastRecordedPuzzle = puzzle;
+  if (tier in s.tiers) s.tiers[tier] += 1;
+
   if (won) {
     s.wins += 1;
     s.dist[guessCount - 1] += 1;
     s.currentStreak = s.lastWonPuzzle === puzzle - 1 ? s.currentStreak + 1 : 1;
     s.lastWonPuzzle = puzzle;
     s.maxStreak = Math.max(s.maxStreak, s.currentStreak);
+    event.points = pointsFor(true, guessCount, tier);
+    s.points += event.points;
+    if (s.pip) {
+      s.pip = false;
+      event.pip = 'cleared';
+    }
   } else {
     s.currentStreak = 0;
+    if (s.pip) {
+      const idx = rankIndexFor(s.points);
+      if (idx > 0) {
+        s.points = RANKS[idx - 1].min;
+        s.demotions += 1;
+        event.demotedTo = RANKS[idx - 1].name;
+      } else {
+        event.atFloor = true; // you can't go lower than Intern
+      }
+      s.pip = false;
+    } else {
+      s.pip = true;
+      event.pip = 'started';
+    }
   }
+  s.lastEvent = event;
+  s.history.push({ p: puzzle, t: tier, w: !!won, g: guessCount, pts: event.points, ...(event.demotedTo ? { d: event.demotedTo } : {}) });
   return s;
 }
 
@@ -142,25 +202,28 @@ export function recordResult(stats, puzzle, won, guessCount) {
 export const POINTS = [6, 5, 4, 3, 2, 1];
 
 /**
- * Career ranks and the points needed for each. Points never go down.
- * Tuned for a 100-day run: a typical player (about 3.5 points a day) reaches
- * CEO in the last week or two.
+ * Career ranks and the points needed for each. Tuned for the 60-day run: a
+ * typical player (title worth ~3.5, assignment bonus ~1.5x) reaches CEO in
+ * the last week, if they stay off PIPs.
  */
 export const RANKS = [
   { name: 'Intern', min: 0 },
-  { name: 'Associate', min: 20 },
-  { name: 'Manager', min: 60 },
-  { name: 'Director', min: 130 },
-  { name: 'Senior VP', min: 220 },
-  { name: 'CEO', min: 330 },
+  { name: 'Associate', min: 25 },
+  { name: 'Manager', min: 70 },
+  { name: 'Director', min: 135 },
+  { name: 'Senior VP', min: 210 },
+  { name: 'CEO', min: 280 },
 ];
 
-export function pointsFor(won, guessCount) {
-  return won ? POINTS[guessCount - 1] || 0 : 0;
+/** Points for a result: title points times the assignment bonus, rounded. */
+export function pointsFor(won, guessCount, tier = 'single') {
+  if (!won) return 0;
+  return Math.round((POINTS[guessCount - 1] || 0) * (TIERS[tier]?.mult || 1));
 }
 
-/** Career points come straight from the win distribution, so old saves just work. */
+/** Career points. Older saves didn't store them, so fall back to past wins. */
 export function careerPoints(stats) {
+  if (typeof stats?.points === 'number') return stats.points;
   const dist = stats?.dist || [];
   return POINTS.reduce((sum, p, i) => sum + p * (dist[i] || 0), 0);
 }

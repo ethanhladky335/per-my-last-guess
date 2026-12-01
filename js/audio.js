@@ -164,7 +164,9 @@ export function start() {
 
   applyGains();
   ctx.resume().catch(() => {});
-  startAmbience();
+  // Build the office hum a moment later, so the first frames of the Clock In
+  // flight aren't spent wiring up oscillators.
+  setTimeout(startAmbience, 250);
 
   // Don't keep the office running in a background tab. Coming back, the
   // resume may be refused on phones until the next tap (see wakeOnTap).
@@ -521,6 +523,65 @@ const EFFECTS = {
     const t = now();
     tone({ t, type: 'square', freq: 2200, dur: 0.02, peak: 0.12, lp: 5000 });
     tone({ t: t + 0.03, freq: 400, freqEnd: 200, dur: 0.05, peak: 0.15 });
+  },
+  drone(ms = 5000) {
+    // The office hum sinks into something lower and wronger. Cuts out dead.
+    const t = now();
+    const end = t + ms / 1000;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.32, t + 1.8);
+    g.gain.setValueAtTime(0.32, end - 0.03);
+    g.gain.linearRampToValueAtTime(0, end);
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(140, t);
+    lp.frequency.linearRampToValueAtTime(320, end);
+    lp.connect(g);
+    g.connect(fxBus);
+    const oscs = [41.2, 41.9, 61.7].map((f, i) => {
+      const o = ctx.createOscillator();
+      o.type = i < 2 ? 'sawtooth' : 'triangle';
+      o.frequency.setValueAtTime(f, t);
+      o.frequency.linearRampToValueAtTime(f * 0.94, end); // sagging
+      o.connect(lp);
+      return o;
+    });
+    // A thin whine just at the edge of hearing.
+    const whine = ctx.createOscillator();
+    whine.frequency.value = 2960;
+    const wg = ctx.createGain();
+    wg.gain.setValueAtTime(0.0001, t);
+    wg.gain.exponentialRampToValueAtTime(0.012, t + 3);
+    wg.gain.setValueAtTime(0.012, end - 0.03);
+    wg.gain.linearRampToValueAtTime(0, end);
+    whine.connect(wg);
+    wg.connect(fxBus);
+    [...oscs, whine].forEach((o) => {
+      o.start(t);
+      o.stop(end + 0.05);
+    });
+  },
+  heartbeat() {
+    const t = now();
+    tone({ t, freq: 62, freqEnd: 38, dur: 0.14, peak: 0.6, attack: 0.01 });
+    tone({ t: t + 0.19, freq: 55, freqEnd: 34, dur: 0.18, peak: 0.42, attack: 0.01 });
+  },
+  lightOff() {
+    // A ballast giving up: buzz, click, thunk.
+    const t = now();
+    tone({ t, type: 'sawtooth', freq: 120, dur: 0.18, peak: 0.05, lp: 500 });
+    tone({ t: t + 0.2, type: 'square', freq: 2400, dur: 0.01, peak: 0.06, lp: 6000 });
+    hiss({ t: t + 0.2, filter: 'lowpass', freq: 600, dur: 0.05, peak: 0.22 });
+    tone({ t: t + 0.2, freq: 95, freqEnd: 42, dur: 0.12, peak: 0.32 });
+  },
+  snapBack() {
+    // One loud tick, and the lights slam back on.
+    const t = now();
+    tone({ t, type: 'square', freq: 2200, dur: 0.025, peak: 0.2, lp: 6000 });
+    tone({ t: t + 0.03, freq: 420, freqEnd: 180, dur: 0.07, peak: 0.3 });
+    hiss({ t: t + 0.03, filter: 'lowpass', freq: 900, dur: 0.08, peak: 0.25 });
+    tone({ t: t + 0.05, type: 'sawtooth', freq: 120, dur: 0.5, peak: 0.04, lp: 450 });
   },
   water() {
     let t = now();

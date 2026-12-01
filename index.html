@@ -24,7 +24,8 @@
   <meta property="og:image:height" content="632">
   <meta property="og:image:alt" content="A pixel-art cubicle with a word game on the monitor and a clock stuck at 4:59">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="fonts/PixelifySans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/PixelifySans-PMLG-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/PixelifySans-PMLG-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/ui.js"></script>
 </head>
@@ -37,6 +38,7 @@
         <h1>Per My Last Guess</h1>
         <p id="lobby-date" class="lobby-date"></p>
         <p id="lobby-sub" class="lobby-sub">Loading the handbook…</p>      </header>
+      <p id="inapp-note" class="inapp-note" role="note" hidden><span></span><button type="button" aria-label="Dismiss">×</button></p>
       <div class="lobby-actions">
         <button type="button" id="btn-clockin" class="clockin" disabled>Clock In</button>
         <div class="lobby-row">
@@ -104,10 +106,22 @@
             <button type="button" id="btn-result" class="tb-btn" hidden>Memo</button>
             <button type="button" id="btn-clockout" class="tb-btn" aria-label="Clock out to the main screen">Clock out</button>
           </div>
+          <div id="toast" role="status" aria-live="polite"></div>
+          <section id="picker" class="picker" hidden>
+            <p class="picker-kicker">Today's assignments</p>
+            <h2 class="picker-title">Pick one</h2>
+            <div id="picker-list" class="picker-list"></div>
+            <div id="picker-confirm" class="picker-confirm" hidden>
+              <p id="picker-question" class="picker-question"></p>
+              <div class="picker-actions">
+                <button type="button" id="picker-yes" class="btn">Take it</button>
+                <button type="button" id="picker-no" class="btn secondary">Back</button>
+              </div>
+            </div>
+          </section>
           <main id="game" hidden>
             <div class="board-wrap">
               <div id="board" aria-label="Guess grid"></div>
-              <div id="toast" role="status" aria-live="polite"></div>
             </div>
             <div id="keyboard" aria-label="Keyboard"></div>
           </main>
@@ -116,6 +130,7 @@
             <h2 id="screen-title"></h2>
             <p id="screen-body"></p>
           </section>
+          <div id="screen-ghost" class="screen-ghost" aria-hidden="true">STILL HERE?<br>— R.</div>
         </div>
         <div class="bezel-bottom"><span class="brand" aria-hidden="true">SYNERGEX 2000</span><span id="nameplate" class="nameplate" title="Your nameplate">B-6 · ______ · Intern</span><span class="led" aria-hidden="true"></span></div>
       </div>
@@ -148,10 +163,10 @@
   <dialog id="dlg-help" class="dlg-sticky" aria-labelledby="help-title">
     <button type="button" class="dlg-close" aria-label="Close">×</button>
     <h2 id="help-title">How to Play</h2>
-    <p>Guess today's corporate buzzword in six tries.</p>
+    <p>Pick one assignment a day, then guess the buzzword in six tries.</p>
     <ul>
-      <li>Each guess must be a real word with the same number of letters as today's word.</li>
-      <li>After each guess, every tile gets a performance review.</li>
+      <li><b>Easy</b> (4–6 letters), <b>Standard</b> (7–8) or <b>Executive</b> (9–10). Harder pays more.</li>
+      <li>Each guess must be a real word of the same length. Every tile gets a performance review.</li>
     </ul>
     <div class="key-list">
       <div class="key-row"><span class="tile mini" data-state="approved">A</span><p><b>Approved</b>: right letter, right spot.</p></div>
@@ -167,8 +182,14 @@
       <span class="tile mini" data-state="scope">S</span>
     </div>
     <p class="small">S is in the right spot. A is in the word but somewhere else. L and E aren't in the word, and neither is a second S.</p>
-    <p>Solve it sooner for a bigger promotion: CEO, Senior VP, Director, Manager, Associate, Intern.</p>
-    <p class="small">A new buzzword arrives every day at midnight.</p>
+    <h3>Your career</h3>
+    <ul>
+      <li>Solve it sooner for a better title: CEO in 1, down to Intern in 6.</li>
+      <li>Titles earn career points (CEO 6 … Intern 1), times the assignment bonus. Points climb the ranks.</li>
+      <li>Miss a word and you're put on a <b>PIP</b>. Miss again while on it and you're demoted. A win clears it.</li>
+      <li>R., who sat here before you, leaves notes on your wall as you play.</li>
+    </ul>
+    <p class="small">New assignments arrive every day at midnight.</p>
   </dialog>
 
   <dialog id="dlg-stats" class="dlg-review" aria-labelledby="stats-title">

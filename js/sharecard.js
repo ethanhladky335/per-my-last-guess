@@ -1,11 +1,11 @@
-// The share card: a 1080×1080 pixel-art picture of today's result, for
+// The share card: a 1080x1080 pixel-art picture of today's result, for
 // sending to a group chat. Like the share text, it never shows the answer:
 // only colored squares, the title earned and the score.
 
-import { scoreGuess, titleFor, APPROVED, ALIGN } from './logic.js';
+import { scoreGuess, titleFor, APPROVED, ALIGN, TIERS } from './logic.js';
 
 const ART = 135; // art pixels per side
-const SCALE = 8; // 135 × 8 = 1080 real pixels
+const SCALE = 8; // 135 x 8 = 1080 real pixels
 const INK = '#26262b';
 const COLORS = { approved: '#1c58d6', align: '#ee7a0e', scope: '#5a5e66' };
 
@@ -21,9 +21,9 @@ function rng(seed) {
  * Draw the card and resolve with a PNG Blob.
  * opts: { puzzle, guesses, answer, won, maxGuesses, rank, url }
  */
-export async function renderShareCard({ puzzle, guesses, answer, won, maxGuesses = 6, rank = '', url = '' }) {
+export async function renderShareCard({ puzzle, guesses, answer, won, maxGuesses = 6, rank = '', url = '', tier = 'single' }) {
   try {
-    await document.fonts.load('700 10px "Pixelify Sans"');
+    await document.fonts.load('700 10px "Pixelify Sans PMLG"');
   } catch {
     /* falls back to monospace */
   }
@@ -37,7 +37,7 @@ export async function renderShareCard({ puzzle, guesses, answer, won, maxGuesses
     c.fillRect(x, y, w, h);
   };
   const text = (str, x, y, size, color, align = 'center') => {
-    c.font = `700 ${size}px "Pixelify Sans", monospace`;
+    c.font = `700 ${size}px "Pixelify Sans PMLG", monospace`;
     c.fillStyle = color;
     c.textAlign = align;
     c.textBaseline = 'middle';
@@ -111,14 +111,15 @@ export async function renderShareCard({ puzzle, guesses, answer, won, maxGuesses
   c.save();
   c.translate(100, 111);
   c.rotate(-0.07);
-  c.font = '700 7px "Pixelify Sans", monospace';
+  c.font = '700 7px "Pixelify Sans PMLG", monospace';
   const w = Math.max(46, Math.ceil(c.measureText(label).width) + 10);
   rect(-w / 2 - 1, -9, w + 2, 18, '#fbfdf8');
   c.strokeStyle = stampColor;
   c.lineWidth = 1.6;
   c.strokeRect(-w / 2 + 1, -7, w - 2, 14);
   text(label, 0, -2, 7, stampColor);
-  text(score, 0, 4.4, 4.4, stampColor);
+  const tierLabel = TIERS[tier]?.label;
+  text(tierLabel ? `${score} · ${tierLabel.toUpperCase()}` : score, 0, 4.4, 4.4, stampColor);
   c.restore();
 
   // Mug on the desk

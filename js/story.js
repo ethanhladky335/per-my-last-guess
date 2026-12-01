@@ -10,17 +10,17 @@
  */
 export const NOTES = [
   { at: 1, text: "Welcome to B-6. Don't touch the thermostat. Don't trust the clock." },
-  { at: 4, text: 'The coffee is free. That should have been my first red flag.' },
-  { at: 8, text: "If the boss peeks over the wall, keep typing. He can't see you if you look busy." },
-  { at: 13, text: "Found a memo with my name on it. It said 'Effective immediately.' It never said effective immediately WHAT." },
-  { at: 20, text: 'The clock has said 4:59 for as long as I have worked here. Nobody else notices. Do you?' },
-  { at: 28, text: 'Dave fixed the printer again. Nobody has ever seen Dave.' },
-  { at: 38, text: "Promoted. New title, same desk. The corner office is 'on the roadmap.'" },
-  { at: 47, text: "There's a door on the far wall marked EXIT. I have never seen anyone use it." },
-  { at: 58, text: "Senior VP now. The boss stopped peeking. I think he's scared of me. Or of something behind me." },
-  { at: 70, text: 'Made CEO. My first act was to set the clock to 5:00. It would not move.' },
-  { at: 82, text: "I'm taking some time off. If you're reading this, you're doing my job now. You're doing it well." },
-  { at: 95, text: "When it's all over, check the nameplate. I left you the one thing I couldn't take with me." },
+  { at: 3, text: 'The coffee is free. That should have been my first red flag.' },
+  { at: 5, text: "If the boss peeks over the wall, keep typing. He can't see you if you look busy." },
+  { at: 8, text: "Found a memo with my name on it. It said 'Effective immediately.' It never said effective immediately WHAT." },
+  { at: 12, text: 'The clock has said 4:59 for as long as I have worked here. Nobody else notices. Do you?' },
+  { at: 17, text: 'Dave fixed the printer again. Nobody has ever seen Dave.' },
+  { at: 23, text: "Promoted. New title, same desk. The corner office is 'on the roadmap.'" },
+  { at: 28, text: "There's a door on the far wall marked EXIT. I have never seen anyone use it." },
+  { at: 35, text: "Senior VP now. The boss stopped peeking. I think he's scared of me. Or of something behind me." },
+  { at: 42, text: 'Made CEO. My first act was to set the clock to 5:00. It would not move.' },
+  { at: 49, text: "I'm taking some time off. If you're reading this, you're doing my job now. You're doing it well." },
+  { at: 57, text: "When it's all over, check the nameplate. I left you the one thing I couldn't take with me." },
 ];
 
 export const SIGNATURE = '— R.';
@@ -37,8 +37,8 @@ export const FINALE = {
   signoff: '— R.',
 };
 
-/** Shown after a loss, pinned to the cork board for the day. */
-export const PIP = 'PERFORMANCE IMPROVEMENT PLAN. Step 1: Improve. Step 2: Plan. — HR';
+/** Pinned to the cork board while you're on a PIP (after a miss, until your next win). */
+export const PIP = 'PERFORMANCE IMPROVEMENT PLAN. Step 1: Improve. Step 2: Plan. Miss your next assignment and you will be demoted. — HR';
 
 /** A P.S. from Management on the promotion memo, by career rank (0 = Intern … 5 = CEO). */
 export const MEMO_PS = [

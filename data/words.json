@@ -1,6 +1,7 @@
 [
   {
     "puzzle": 1,
+    "tier": "single",
     "word": "PIVOT",
     "letters": 5,
     "definition": "To change strategy",
@@ -8,6 +9,7 @@
   },
   {
     "puzzle": 2,
+    "tier": "single",
     "word": "MINDSHARE",
     "letters": 9,
     "definition": "How much people think about a brand or idea",
@@ -15,688 +17,1394 @@
   },
   {
     "puzzle": 3,
+    "tier": "easy",
     "word": "CODIFY",
     "letters": 6,
     "definition": "To write down as an official rule or process",
     "example": "Let's codify our spontaneity in a twelve-page playbook."
   },
   {
-    "puzzle": 4,
+    "puzzle": 3,
+    "tier": "standard",
     "word": "EMPOWER",
     "letters": 7,
     "definition": "To give someone authority or confidence",
     "example": "You're empowered to do this however I would do it."
   },
   {
-    "puzzle": 5,
+    "puzzle": 3,
+    "tier": "executive",
     "word": "IMPLEMENT",
     "letters": 9,
     "definition": "To put into effect",
     "example": "We'll implement your feedback in a future fiscal decade."
   },
   {
-    "puzzle": 6,
+    "puzzle": 4,
+    "tier": "easy",
+    "word": "ALIGN",
+    "letters": 5,
+    "definition": "To agree, or to look like you agree",
+    "example": "Let's align on whether we're aligned."
+  },
+  {
+    "puzzle": 4,
+    "tier": "standard",
     "word": "REVISIT",
     "letters": 7,
     "definition": "To discuss again later",
     "example": "Let's revisit your raise after the next several revisits."
   },
   {
-    "puzzle": 7,
+    "puzzle": 4,
+    "tier": "executive",
     "word": "ENGAGEMENT",
     "letters": 10,
     "definition": "Level of interest and involvement; also a client project",
     "example": "Engagement is up since we made the survey mandatory."
   },
   {
-    "puzzle": 8,
-    "word": "PLATFORM",
-    "letters": 8,
-    "definition": "A base that products or services are built on",
-    "example": "It's not a spreadsheet, it's a data platform."
-  },
-  {
-    "puzzle": 9,
+    "puzzle": 5,
+    "tier": "easy",
     "word": "ROBUST",
     "letters": 6,
     "definition": "Strong and thorough",
     "example": "We have a robust process involving one sticky note."
   },
   {
-    "puzzle": 10,
+    "puzzle": 5,
+    "tier": "standard",
+    "word": "PLATFORM",
+    "letters": 8,
+    "definition": "A base that products or services are built on",
+    "example": "It's not a spreadsheet, it's a data platform."
+  },
+  {
+    "puzzle": 5,
+    "tier": "executive",
+    "word": "DASHBOARD",
+    "letters": 9,
+    "definition": "A screen of charts that nobody checks",
+    "example": "The dashboard is green because we hid the red."
+  },
+  {
+    "puzzle": 6,
+    "tier": "easy",
+    "word": "AGILE",
+    "letters": 5,
+    "definition": "A way of working in short bursts, or a polite word for chaos",
+    "example": "We're agile, which is why nobody knows the plan."
+  },
+  {
+    "puzzle": 6,
+    "tier": "standard",
+    "word": "KICKOFF",
+    "letters": 7,
+    "definition": "The first meeting of a project",
+    "example": "The kickoff ran so long we missed the launch."
+  },
+  {
+    "puzzle": 6,
+    "tier": "executive",
     "word": "ONBOARDING",
     "letters": 10,
     "definition": "Getting a new hire or customer set up",
     "example": "Your onboarding consists of 40 videos and no password."
   },
   {
-    "puzzle": 11,
-    "word": "PROACTIVE",
-    "letters": 9,
-    "definition": "Acting before being asked or before problems arise",
-    "example": "I'm proactively apologizing for next week."
-  },
-  {
-    "puzzle": 12,
-    "word": "STANDUP",
-    "letters": 7,
-    "definition": "A short daily status meeting",
-    "example": "Grab a chair, today's standup may run long."
-  },
-  {
-    "puzzle": 13,
+    "puzzle": 7,
+    "tier": "easy",
     "word": "PUNT",
     "letters": 4,
     "definition": "To postpone",
     "example": "Let's punt this to Q3, where good ideas go to rest."
   },
   {
-    "puzzle": 14,
-    "word": "CALIBRATE",
-    "letters": 9,
-    "definition": "To adjust so people or measures are consistent",
-    "example": "We'll calibrate your rating until it matches the budget."
+    "puzzle": 7,
+    "tier": "standard",
+    "word": "STANDUP",
+    "letters": 7,
+    "definition": "A short daily status meeting",
+    "example": "Grab a chair, today's standup may run long."
   },
   {
-    "puzzle": 15,
+    "puzzle": 7,
+    "tier": "executive",
+    "word": "FRAMEWORK",
+    "letters": 9,
+    "definition": "A structured way of doing something",
+    "example": "We built a framework for choosing frameworks."
+  },
+  {
+    "puzzle": 8,
+    "tier": "easy",
+    "word": "SCRUM",
+    "letters": 5,
+    "definition": "A team method built around daily check-ins",
+    "example": "The scrum master would like to scrum about the scrum."
+  },
+  {
+    "puzzle": 8,
+    "tier": "standard",
     "word": "LEVERAGE",
     "letters": 8,
     "definition": "To use something to advantage",
     "example": "Let's leverage our leverage."
   },
   {
-    "puzzle": 16,
-    "word": "AGILITY",
-    "letters": 7,
-    "definition": "The ability to adapt fast",
-    "example": "Our agility lets us change priorities twice before lunch."
-  },
-  {
-    "puzzle": 17,
-    "word": "CONSENSUS",
+    "puzzle": 8,
+    "tier": "executive",
+    "word": "PROACTIVE",
     "letters": 9,
-    "definition": "General agreement",
-    "example": "We reached consensus once the dissenters left the call."
+    "definition": "Acting before being asked or before problems arise",
+    "example": "I'm proactively apologizing for next week."
   },
   {
-    "puzzle": 18,
-    "word": "GRANULAR",
-    "letters": 8,
-    "definition": "Very detailed",
-    "example": "Can we get more granular about who ate the last bagel?"
-  },
-  {
-    "puzzle": 19,
-    "word": "CADENCE",
-    "letters": 7,
-    "definition": "How often something recurs",
-    "example": "Let's set a weekly cadence to discuss our meeting cadence."
-  },
-  {
-    "puzzle": 20,
-    "word": "SYNERGIZE",
-    "letters": 9,
-    "definition": "To combine efforts for a greater result",
-    "example": "Let's synergize our calendars and see what happens."
-  },
-  {
-    "puzzle": 21,
-    "word": "GREENFIELD",
-    "letters": 10,
-    "definition": "A new project with no existing constraints",
-    "example": "It's a greenfield opportunity, aside from the old system and budget."
-  },
-  {
-    "puzzle": 22,
+    "puzzle": 9,
+    "tier": "easy",
     "word": "HACK",
     "letters": 4,
     "definition": "A clever shortcut",
     "example": "My productivity hack is declining everything."
   },
   {
-    "puzzle": 23,
-    "word": "DISRUPT",
+    "puzzle": 9,
+    "tier": "standard",
+    "word": "ROLLOUT",
     "letters": 7,
-    "definition": "To radically change a market",
-    "example": "We're here to disrupt the paper clip space."
+    "definition": "Releasing something in stages",
+    "example": "The rollout is phased. Phase one is panic."
   },
   {
-    "puzzle": 24,
-    "word": "ALIGNMENT",
+    "puzzle": 9,
+    "tier": "executive",
+    "word": "OWNERSHIP",
     "letters": 9,
-    "definition": "Agreement on goals or next steps",
-    "example": "Before we decide, let's schedule an alignment on alignment."
+    "definition": "Taking responsibility, or being blamed",
+    "example": "Please take ownership of this mistake I made."
   },
   {
-    "puzzle": 25,
-    "word": "MONETIZE",
-    "letters": 8,
-    "definition": "To make money from something",
-    "example": "Have we considered how to monetize the break room?"
+    "puzzle": 10,
+    "tier": "easy",
+    "word": "SCOPE",
+    "letters": 5,
+    "definition": "The agreed limits of a project",
+    "example": "Adding a rocket was technically out of scope."
   },
   {
-    "puzzle": 26,
-    "word": "AMPLIFY",
+    "puzzle": 10,
+    "tier": "standard",
+    "word": "AGILITY",
     "letters": 7,
-    "definition": "To spread a message or make it stronger",
-    "example": "Can everyone amplify my post about humility?"
+    "definition": "The ability to adapt fast",
+    "example": "Our agility lets us change priorities twice before lunch."
   },
   {
-    "puzzle": 27,
-    "word": "VISIBILITY",
-    "letters": 10,
-    "definition": "Awareness of, or insight into, something",
-    "example": "I need visibility into why you took a bathroom break."
+    "puzzle": 10,
+    "tier": "executive",
+    "word": "CALIBRATE",
+    "letters": 9,
+    "definition": "To adjust so people or measures are consistent",
+    "example": "We'll calibrate your rating until it matches the budget."
   },
   {
-    "puzzle": 28,
+    "puzzle": 11,
+    "tier": "easy",
     "word": "OPTICS",
     "letters": 6,
     "definition": "How something looks to others",
     "example": "Layoffs are fine, but the optics of the yacht are tricky."
   },
   {
-    "puzzle": 29,
-    "word": "INNOVATE",
+    "puzzle": 11,
+    "tier": "standard",
+    "word": "GRANULAR",
     "letters": 8,
-    "definition": "To create something new or better",
-    "example": "We must innovate, strictly within the existing template."
+    "definition": "Very detailed",
+    "example": "Can we get more granular about who ate the last bagel?"
   },
   {
-    "puzzle": 30,
-    "word": "BENCHMARK",
+    "puzzle": 11,
+    "tier": "executive",
+    "word": "MILESTONE",
     "letters": 9,
-    "definition": "A standard used for comparison",
-    "example": "Let's benchmark our benchmarking against industry benchmarks."
+    "definition": "A key point in a project's progress",
+    "example": "Our next milestone is agreeing on milestones."
   },
   {
-    "puzzle": 31,
+    "puzzle": 12,
+    "tier": "easy",
+    "word": "DECK",
+    "letters": 4,
+    "definition": "A slide presentation",
+    "example": "Can you turn this one sentence into a forty-slide deck?"
+  },
+  {
+    "puzzle": 12,
+    "tier": "standard",
+    "word": "CADENCE",
+    "letters": 7,
+    "definition": "How often something recurs",
+    "example": "Let's set a weekly cadence to discuss our meeting cadence."
+  },
+  {
+    "puzzle": 12,
+    "tier": "executive",
+    "word": "CONSENSUS",
+    "letters": 9,
+    "definition": "General agreement",
+    "example": "We reached consensus once the dissenters left the call."
+  },
+  {
+    "puzzle": 13,
+    "tier": "easy",
     "word": "TRIAGE",
     "letters": 6,
     "definition": "To sort tasks by urgency",
     "example": "I've triaged your request into the someday pile."
   },
   {
-    "puzzle": 32,
-    "word": "OFFLINE",
-    "letters": 7,
-    "definition": "Privately, outside the current meeting",
-    "example": "Great question. Let's take it offline, permanently."
-  },
-  {
-    "puzzle": 33,
-    "word": "SCALABLE",
+    "puzzle": 13,
+    "tier": "standard",
+    "word": "ROCKSTAR",
     "letters": 8,
-    "definition": "Able to grow without breaking",
-    "example": "Is replying to every email by hand scalable?"
+    "definition": "A job-ad word for a high performer",
+    "example": "We need a rockstar who's happy with intern pay."
   },
   {
-    "puzzle": 34,
+    "puzzle": 13,
+    "tier": "executive",
+    "word": "SPEARHEAD",
+    "letters": 9,
+    "definition": "To lead an effort from the front",
+    "example": "You'll spearhead this, mostly alone."
+  },
+  {
+    "puzzle": 14,
+    "tier": "easy",
+    "word": "LOOP",
+    "letters": 4,
+    "definition": "To include someone in a conversation",
+    "example": "I'll loop you in on the thread you started."
+  },
+  {
+    "puzzle": 14,
+    "tier": "standard",
+    "word": "DISRUPT",
+    "letters": 7,
+    "definition": "To radically change a market",
+    "example": "We're here to disrupt the paper clip space."
+  },
+  {
+    "puzzle": 14,
+    "tier": "executive",
+    "word": "SYNERGIZE",
+    "letters": 9,
+    "definition": "To combine efforts for a greater result",
+    "example": "Let's synergize our calendars and see what happens."
+  },
+  {
+    "puzzle": 15,
+    "tier": "easy",
     "word": "CURATE",
     "letters": 6,
     "definition": "To carefully select and organize",
     "example": "I've curated a bespoke list of snacks for the offsite."
   },
   {
-    "puzzle": 35,
-    "word": "UTILIZE",
-    "letters": 7,
-    "definition": "To use",
-    "example": "Please utilize the door when exiting."
-  },
-  {
-    "puzzle": 36,
-    "word": "DIALOGUE",
+    "puzzle": 15,
+    "tier": "standard",
+    "word": "MONETIZE",
     "letters": 8,
-    "definition": "A conversation, or to have one",
-    "example": "Let's open a dialogue about why you replied all."
+    "definition": "To make money from something",
+    "example": "Have we considered how to monetize the break room?"
   },
   {
-    "puzzle": 37,
-    "word": "STREAMLINE",
+    "puzzle": 15,
+    "tier": "executive",
+    "word": "BLUEPRINT",
+    "letters": 9,
+    "definition": "A detailed plan for building something",
+    "example": "The blueprint is a napkin, but a confident one."
+  },
+  {
+    "puzzle": 16,
+    "tier": "easy",
+    "word": "SCALE",
+    "letters": 5,
+    "definition": "To grow something bigger without breaking it",
+    "example": "Our lemonade stand isn't ready to scale."
+  },
+  {
+    "puzzle": 16,
+    "tier": "standard",
+    "word": "FEEDBACK",
+    "letters": 8,
+    "definition": "Opinions on your work, asked for or not",
+    "example": "I have some feedback on your feedback."
+  },
+  {
+    "puzzle": 16,
+    "tier": "executive",
+    "word": "GREENFIELD",
     "letters": 10,
-    "definition": "To simplify and make more efficient",
-    "example": "To streamline approvals, we added an approver."
+    "definition": "A new project with no existing constraints",
+    "example": "It's a greenfield opportunity, aside from the old system and budget."
   },
   {
-    "puzzle": 38,
+    "puzzle": 17,
+    "tier": "easy",
+    "word": "PITCH",
+    "letters": 5,
+    "definition": "A short persuasive presentation",
+    "example": "My pitch is that we stop pitching."
+  },
+  {
+    "puzzle": 17,
+    "tier": "standard",
+    "word": "AMPLIFY",
+    "letters": 7,
+    "definition": "To spread a message or make it stronger",
+    "example": "Can everyone amplify my post about humility?"
+  },
+  {
+    "puzzle": 17,
+    "tier": "executive",
+    "word": "ROADBLOCK",
+    "letters": 9,
+    "definition": "An obstacle that stops progress",
+    "example": "The main roadblock is that the road was never built."
+  },
+  {
+    "puzzle": 18,
+    "tier": "easy",
     "word": "LEAN",
     "letters": 4,
     "definition": "Run with minimal waste, often with minimal staff",
     "example": "We're a lean team, which is why you're also accounting."
   },
   {
-    "puzzle": 39,
-    "word": "PARADIGM",
+    "puzzle": 18,
+    "tier": "standard",
+    "word": "INNOVATE",
     "letters": 8,
-    "definition": "A model or way of seeing things",
-    "example": "This new mouse pad represents a paradigm shift."
+    "definition": "To create something new or better",
+    "example": "We must innovate, strictly within the existing template."
   },
   {
-    "puzzle": 40,
-    "word": "ECOSYSTEM",
+    "puzzle": 18,
+    "tier": "executive",
+    "word": "ALIGNMENT",
     "letters": 9,
-    "definition": "A network of connected products, companies or people",
-    "example": "Our printer is now part of a broader document ecosystem."
+    "definition": "Agreement on goals or next steps",
+    "example": "Before we decide, let's schedule an alignment on alignment."
   },
   {
-    "puzzle": 41,
+    "puzzle": 19,
+    "tier": "easy",
+    "word": "QUOTA",
+    "letters": 5,
+    "definition": "A target you are expected to hit",
+    "example": "I hit my meeting quota by ten a.m."
+  },
+  {
+    "puzzle": 19,
+    "tier": "standard",
+    "word": "OFFLINE",
+    "letters": 7,
+    "definition": "Privately, outside the current meeting",
+    "example": "Great question. Let's take it offline, permanently."
+  },
+  {
+    "puzzle": 19,
+    "tier": "executive",
+    "word": "NORTHSTAR",
+    "letters": 9,
+    "definition": "The one goal that guides a company",
+    "example": "Our north star metric is how many metrics we have."
+  },
+  {
+    "puzzle": 20,
+    "tier": "easy",
     "word": "UNPACK",
     "letters": 6,
     "definition": "To examine in detail",
     "example": "There's a lot to unpack in this one-line email."
   },
   {
-    "puzzle": 42,
-    "word": "WHEELHOUSE",
+    "puzzle": 20,
+    "tier": "standard",
+    "word": "DEADLINE",
+    "letters": 8,
+    "definition": "The time something must be finished by",
+    "example": "The deadline is flexible. It moved to yesterday."
+  },
+  {
+    "puzzle": 20,
+    "tier": "executive",
+    "word": "VISIBILITY",
     "letters": 10,
-    "definition": "Someone's area of skill",
-    "example": "Unclogging the sink isn't really in my wheelhouse."
+    "definition": "Awareness of, or insight into, something",
+    "example": "I need visibility into why you took a bathroom break."
   },
   {
-    "puzzle": 43,
-    "word": "EXECUTE",
-    "letters": 7,
-    "definition": "To carry out a plan",
-    "example": "We have a bold vision and will execute it eventually."
+    "puzzle": 21,
+    "tier": "easy",
+    "word": "BUDGET",
+    "letters": 6,
+    "definition": "Money set aside for a purpose, until it isn't",
+    "example": "There's no budget, but please make it amazing."
   },
   {
-    "puzzle": 44,
+    "puzzle": 21,
+    "tier": "standard",
+    "word": "SCALABLE",
+    "letters": 8,
+    "definition": "Able to grow without breaking",
+    "example": "Is replying to every email by hand scalable?"
+  },
+  {
+    "puzzle": 21,
+    "tier": "executive",
+    "word": "INCENTIVE",
+    "letters": 9,
+    "definition": "A reward meant to change behavior",
+    "example": "The incentive for working late is more work."
+  },
+  {
+    "puzzle": 22,
+    "tier": "easy",
     "word": "IDEATE",
     "letters": 6,
     "definition": "To come up with ideas",
     "example": "Let's ideate around some ideation opportunities."
   },
   {
-    "puzzle": 45,
-    "word": "NARRATIVE",
-    "letters": 9,
-    "definition": "The story told about something",
-    "example": "The numbers are bad, so let's strengthen the narrative."
+    "puzzle": 22,
+    "tier": "standard",
+    "word": "UTILIZE",
+    "letters": 7,
+    "definition": "To use",
+    "example": "Please utilize the door when exiting."
   },
   {
-    "puzzle": 46,
+    "puzzle": 22,
+    "tier": "executive",
+    "word": "BENCHMARK",
+    "letters": 9,
+    "definition": "A standard used for comparison",
+    "example": "Let's benchmark our benchmarking against industry benchmarks."
+  },
+  {
+    "puzzle": 23,
+    "tier": "easy",
+    "word": "VISION",
+    "letters": 6,
+    "definition": "A grand idea of the future, usually vague",
+    "example": "Our vision is to have a clearer vision."
+  },
+  {
+    "puzzle": 23,
+    "tier": "standard",
+    "word": "WORKSHOP",
+    "letters": 8,
+    "definition": "A meeting with sticky notes",
+    "example": "We'll workshop it until it stops working."
+  },
+  {
+    "puzzle": 23,
+    "tier": "executive",
+    "word": "DIVERSIFY",
+    "letters": 9,
+    "definition": "To spread out into different areas",
+    "example": "We diversified from candles into scented candles."
+  },
+  {
+    "puzzle": 24,
+    "tier": "easy",
     "word": "DEPLOY",
     "letters": 6,
     "definition": "To put something into use",
     "example": "We're deploying a new coffee strategy on floor two."
   },
   {
-    "puzzle": 47,
-    "word": "HOLISTIC",
+    "puzzle": 24,
+    "tier": "standard",
+    "word": "DIALOGUE",
     "letters": 8,
-    "definition": "Considering the whole picture",
-    "example": "We take a holistic view of why your expense report was rejected."
+    "definition": "A conversation, or to have one",
+    "example": "Let's open a dialogue about why you replied all."
   },
   {
-    "puzzle": 48,
-    "word": "OUTSOURCE",
-    "letters": 9,
-    "definition": "To hire outside parties to do work",
-    "example": "We outsourced the team that decides what to outsource."
+    "puzzle": 24,
+    "tier": "executive",
+    "word": "STREAMLINE",
+    "letters": 10,
+    "definition": "To simplify and make more efficient",
+    "example": "To streamline approvals, we added an approver."
   },
   {
-    "puzzle": 49,
+    "puzzle": 25,
+    "tier": "easy",
+    "word": "LAYOFF",
+    "letters": 6,
+    "definition": "Ending people's jobs, usually several at once",
+    "example": "The layoff was announced at the wellness seminar."
+  },
+  {
+    "puzzle": 25,
+    "tier": "standard",
+    "word": "PARADIGM",
+    "letters": 8,
+    "definition": "A model or way of seeing things",
+    "example": "This new mouse pad represents a paradigm shift."
+  },
+  {
+    "puzzle": 25,
+    "tier": "executive",
+    "word": "RESILIENCE",
+    "letters": 10,
+    "definition": "Bouncing back, often from things you shouldn't have to",
+    "example": "Resilience training is mandatory and starts at 7 a.m."
+  },
+  {
+    "puzzle": 26,
+    "tier": "easy",
     "word": "IMPACT",
     "letters": 6,
     "definition": "An effect, or to affect",
     "example": "How will this font change impact the roadmap?"
   },
   {
-    "puzzle": 50,
-    "word": "SEAMLESS",
-    "letters": 8,
-    "definition": "Smooth, with no noticeable gaps",
-    "example": "Expect a seamless transition after three days of downtime."
+    "puzzle": 26,
+    "tier": "standard",
+    "word": "STRETCH",
+    "letters": 7,
+    "definition": "A goal that is ambitious on purpose",
+    "example": "Our stretch goal is to meet our regular goal."
   },
   {
-    "puzzle": 51,
+    "puzzle": 26,
+    "tier": "executive",
+    "word": "ECOSYSTEM",
+    "letters": 9,
+    "definition": "A network of connected products, companies or people",
+    "example": "Our printer is now part of a broader document ecosystem."
+  },
+  {
+    "puzzle": 27,
+    "tier": "easy",
+    "word": "PILOT",
+    "letters": 5,
+    "definition": "A small trial run of something new",
+    "example": "We're piloting four-day weeks, for the CEO."
+  },
+  {
+    "puzzle": 27,
+    "tier": "standard",
+    "word": "EXECUTE",
+    "letters": 7,
+    "definition": "To carry out a plan",
+    "example": "We have a bold vision and will execute it eventually."
+  },
+  {
+    "puzzle": 27,
+    "tier": "executive",
+    "word": "STRATEGIZE",
+    "letters": 10,
+    "definition": "To plan, but more expensively",
+    "example": "Let's strategize about when to start strategizing."
+  },
+  {
+    "puzzle": 28,
+    "tier": "easy",
     "word": "NICHE",
     "letters": 5,
     "definition": "A small, specialized market",
     "example": "We dominate the niche of left-handed webinar software."
   },
   {
-    "puzzle": 52,
-    "word": "DOWNSIZE",
+    "puzzle": 28,
+    "tier": "standard",
+    "word": "HOLISTIC",
     "letters": 8,
-    "definition": "To cut staff",
-    "example": "We're downsizing to give some of you more free time."
+    "definition": "Considering the whole picture",
+    "example": "We take a holistic view of why your expense report was rejected."
   },
   {
-    "puzzle": 53,
-    "word": "PRODUCTIZE",
+    "puzzle": 28,
+    "tier": "executive",
+    "word": "WHEELHOUSE",
     "letters": 10,
-    "definition": "To turn a service or idea into a sellable product",
-    "example": "Can we productize Dave's ability to fix the printer?"
+    "definition": "Someone's area of skill",
+    "example": "Unclogging the sink isn't really in my wheelhouse."
   },
   {
-    "puzzle": 54,
+    "puzzle": 29,
+    "tier": "easy",
+    "word": "AUDIT",
+    "letters": 5,
+    "definition": "An official check of records or processes",
+    "example": "The audit found that we audit too much."
+  },
+  {
+    "puzzle": 29,
+    "tier": "standard",
+    "word": "SEAMLESS",
+    "letters": 8,
+    "definition": "Smooth, with no noticeable gaps",
+    "example": "Expect a seamless transition after three days of downtime."
+  },
+  {
+    "puzzle": 29,
+    "tier": "executive",
+    "word": "PRIORITIZE",
+    "letters": 10,
+    "definition": "To decide what matters most",
+    "example": "Everything is priority one, so please prioritize."
+  },
+  {
+    "puzzle": 30,
+    "tier": "easy",
     "word": "NOODLE",
     "letters": 6,
     "definition": "To think something over casually",
     "example": "Let me noodle on that until you forget you asked."
   },
   {
-    "puzzle": 55,
-    "word": "ENTERPRISE",
-    "letters": 10,
-    "definition": "A large business, or built for one",
-    "example": "It's the same app, but enterprise, so it costs more."
+    "puzzle": 30,
+    "tier": "standard",
+    "word": "CASCADE",
+    "letters": 7,
+    "definition": "To pass information down a hierarchy",
+    "example": "Please cascade this memo to everyone above you."
   },
   {
-    "puzzle": 56,
+    "puzzle": 30,
+    "tier": "executive",
+    "word": "NARRATIVE",
+    "letters": 9,
+    "definition": "The story told about something",
+    "example": "The numbers are bad, so let's strengthen the narrative."
+  },
+  {
+    "puzzle": 31,
+    "tier": "easy",
+    "word": "STACK",
+    "letters": 5,
+    "definition": "The set of tools a team uses",
+    "example": "Our tech stack is a spreadsheet on top of another spreadsheet."
+  },
+  {
+    "puzzle": 31,
+    "tier": "standard",
+    "word": "DOWNSIZE",
+    "letters": 8,
+    "definition": "To cut staff",
+    "example": "We're downsizing to give some of you more free time."
+  },
+  {
+    "puzzle": 31,
+    "tier": "executive",
+    "word": "BOTTLENECK",
+    "letters": 10,
+    "definition": "The slowest step that holds everything up",
+    "example": "Good news: we found the bottleneck. It's approvals."
+  },
+  {
+    "puzzle": 32,
+    "tier": "easy",
+    "word": "CLOUD",
+    "letters": 5,
+    "definition": "Someone else's computer, rented",
+    "example": "Don't worry, the files are in the cloud somewhere."
+  },
+  {
+    "puzzle": 32,
+    "tier": "standard",
     "word": "VERTICAL",
     "letters": 8,
     "definition": "A specific industry or market segment",
     "example": "We're expanding into the dental vertical, horizontally."
   },
   {
-    "puzzle": 57,
+    "puzzle": 32,
+    "tier": "executive",
+    "word": "OUTSOURCE",
+    "letters": 9,
+    "definition": "To hire outside parties to do work",
+    "example": "We outsourced the team that decides what to outsource."
+  },
+  {
+    "puzzle": 33,
+    "tier": "easy",
     "word": "ENGAGE",
     "letters": 6,
     "definition": "To involve or interact with",
     "example": "How can we engage people who muted us?"
   },
   {
-    "puzzle": 58,
+    "puzzle": 33,
+    "tier": "standard",
+    "word": "HANDOFF",
+    "letters": 7,
+    "definition": "Passing work from one person to another",
+    "example": "The handoff was a sticky note that said 'good luck'."
+  },
+  {
+    "puzzle": 33,
+    "tier": "executive",
+    "word": "PRODUCTIZE",
+    "letters": 10,
+    "definition": "To turn a service or idea into a sellable product",
+    "example": "Can we productize Dave's ability to fix the printer?"
+  },
+  {
+    "puzzle": 34,
+    "tier": "easy",
+    "word": "BRAND",
+    "letters": 5,
+    "definition": "How a company wants to be seen",
+    "example": "Your email signature is off brand."
+  },
+  {
+    "puzzle": 34,
+    "tier": "standard",
     "word": "UPSTREAM",
     "letters": 8,
     "definition": "Earlier in a process",
     "example": "The problem is upstream, which means it isn't mine."
   },
   {
-    "puzzle": 59,
+    "puzzle": 34,
+    "tier": "executive",
+    "word": "TOUCHPOINT",
+    "letters": 10,
+    "definition": "Any moment a company interacts with someone",
+    "example": "Every touchpoint is an opportunity to upsell."
+  },
+  {
+    "puzzle": 35,
+    "tier": "easy",
     "word": "PING",
     "letters": 4,
     "definition": "To send a quick message",
     "example": "I'll ping you to remind you about my earlier ping."
   },
   {
-    "puzzle": 60,
+    "puzzle": 35,
+    "tier": "standard",
     "word": "OPTIMIZE",
     "letters": 8,
     "definition": "To make as effective as possible",
     "example": "We've optimized lunch down to eleven minutes."
   },
   {
-    "puzzle": 61,
+    "puzzle": 35,
+    "tier": "executive",
+    "word": "ENTERPRISE",
+    "letters": 10,
+    "definition": "A large business, or built for one",
+    "example": "It's the same app, but enterprise, so it costs more."
+  },
+  {
+    "puzzle": 36,
+    "tier": "easy",
+    "word": "ASSET",
+    "letters": 5,
+    "definition": "Anything of value, including people",
+    "example": "You're our greatest asset, and also on the sale list."
+  },
+  {
+    "puzzle": 36,
+    "tier": "standard",
     "word": "TURNKEY",
     "letters": 7,
     "definition": "Ready to use immediately",
     "example": "Our turnkey system needs only six months of setup."
   },
   {
-    "puzzle": 62,
-    "word": "BANDWIDTH",
-    "letters": 9,
-    "definition": "Time or capacity to take on work",
-    "example": "I don't have the bandwidth to explain why I don't have bandwidth."
+    "puzzle": 36,
+    "tier": "executive",
+    "word": "WORKSTREAM",
+    "letters": 10,
+    "definition": "A separate thread of work within a project",
+    "example": "This workstream feeds into the workstream workstream."
   },
   {
-    "puzzle": 63,
+    "puzzle": 37,
+    "tier": "easy",
     "word": "UPSELL",
     "letters": 6,
     "definition": "To persuade a customer to buy more or better",
     "example": "Before you cancel, may we upsell you on staying?"
   },
   {
-    "puzzle": 64,
-    "word": "SOCIALIZE",
-    "letters": 9,
-    "definition": "To share an idea around for feedback",
-    "example": "I'll socialize the memo before it meets anyone important."
+    "puzzle": 37,
+    "tier": "standard",
+    "word": "ITERATE",
+    "letters": 7,
+    "definition": "To improve by repeating small changes",
+    "example": "We'll iterate until it's perfect or we're fired."
   },
   {
-    "puzzle": 65,
+    "puzzle": 37,
+    "tier": "executive",
+    "word": "BANDWIDTH",
+    "letters": 9,
+    "definition": "Time or capacity to take on work",
+    "example": "I don't have the bandwidth to explain why I don't have bandwidth."
+  },
+  {
+    "puzzle": 38,
+    "tier": "easy",
+    "word": "KUDOS",
+    "letters": 5,
+    "definition": "Praise, usually instead of a raise",
+    "example": "Kudos to everyone who stayed all weekend."
+  },
+  {
+    "puzzle": 38,
+    "tier": "standard",
     "word": "RESONATE",
     "letters": 8,
     "definition": "To connect with or appeal to someone",
     "example": "That really resonates, though I was checking email."
   },
   {
-    "puzzle": 66,
+    "puzzle": 38,
+    "tier": "executive",
+    "word": "SABBATICAL",
+    "letters": 10,
+    "definition": "A long, paid break from work",
+    "example": "My sabbatical was approved for the year 2047."
+  },
+  {
+    "puzzle": 39,
+    "tier": "easy",
     "word": "NUANCE",
     "letters": 6,
     "definition": "A subtle difference or detail",
     "example": "There's some nuance here that I will not be explaining."
   },
   {
-    "puzzle": 67,
+    "puzzle": 39,
+    "tier": "standard",
     "word": "RESOURCE",
     "letters": 8,
     "definition": "A person, tool or budget; also to staff a project",
     "example": "We'll resource this with an intern and optimism."
   },
   {
-    "puzzle": 68,
-    "word": "INTEGRATE",
+    "puzzle": 39,
+    "tier": "executive",
+    "word": "SOCIALIZE",
     "letters": 9,
-    "definition": "To combine into one working whole",
-    "example": "We'll integrate the two tools by using a third tool."
+    "definition": "To share an idea around for feedback",
+    "example": "I'll socialize the memo before it meets anyone important."
   },
   {
-    "puzzle": 69,
-    "word": "METRICS",
+    "puzzle": 40,
+    "tier": "easy",
+    "word": "SWAG",
+    "letters": 4,
+    "definition": "Free branded merchandise",
+    "example": "This year's bonus is swag: one lanyard each."
+  },
+  {
+    "puzzle": 40,
+    "tier": "standard",
+    "word": "BESPOKE",
     "letters": 7,
-    "definition": "Measurements used to judge performance",
-    "example": "We're missing our metrics, so we've chosen new ones."
+    "definition": "Custom made, at a premium",
+    "example": "It's a bespoke solution, so nobody can fix it."
   },
   {
-    "puzzle": 70,
-    "word": "TAILWINDS",
-    "letters": 9,
-    "definition": "Favorable conditions",
-    "example": "Our brilliant strategy was aided by tailwinds, also known as luck."
-  },
-  {
-    "puzzle": 71,
-    "word": "ACTIONABLE",
+    "puzzle": 40,
+    "tier": "executive",
+    "word": "EVANGELIST",
     "letters": 10,
-    "definition": "Specific enough that someone can act on it",
-    "example": "Love the passion, but can we get some actionable takeaways?"
+    "definition": "Someone paid to be very excited about a product",
+    "example": "Our product evangelist has never used the product."
   },
   {
-    "puzzle": 72,
-    "word": "ROADMAP",
-    "letters": 7,
-    "definition": "A plan showing what happens when",
-    "example": "It's on the roadmap, just past the edge of the map."
-  },
-  {
-    "puzzle": 73,
-    "word": "PUSHBACK",
-    "letters": 8,
-    "definition": "Disagreement or resistance",
-    "example": "We got some pushback on the pay cut, surprisingly."
-  },
-  {
-    "puzzle": 74,
-    "word": "HEADWINDS",
-    "letters": 9,
-    "definition": "Obstacles or unfavorable conditions",
-    "example": "We faced headwinds, namely customers not buying things."
-  },
-  {
-    "puzzle": 75,
-    "word": "SYNERGY",
-    "letters": 7,
-    "definition": "Combined effort that is supposedly greater than its parts",
-    "example": "Two teams merged for synergy and now share one stapler."
-  },
-  {
-    "puzzle": 76,
+    "puzzle": 41,
+    "tier": "easy",
     "word": "SILO",
     "letters": 4,
     "definition": "A team that keeps information to itself",
     "example": "We need to break down silos, starting with yours."
   },
   {
-    "puzzle": 77,
-    "word": "BRAINSTORM",
-    "letters": 10,
-    "definition": "To come up with ideas as a group",
-    "example": "Let's brainstorm, but only ideas I already had."
+    "puzzle": 41,
+    "tier": "standard",
+    "word": "METRICS",
+    "letters": 7,
+    "definition": "Measurements used to judge performance",
+    "example": "We're missing our metrics, so we've chosen new ones."
   },
   {
-    "puzzle": 78,
+    "puzzle": 41,
+    "tier": "executive",
+    "word": "INTEGRATE",
+    "letters": 9,
+    "definition": "To combine into one working whole",
+    "example": "We'll integrate the two tools by using a third tool."
+  },
+  {
+    "puzzle": 42,
+    "tier": "easy",
+    "word": "PARK",
+    "letters": 4,
+    "definition": "To set an idea aside for later",
+    "example": "Let's park that next to the other parked ideas."
+  },
+  {
+    "puzzle": 42,
+    "tier": "standard",
+    "word": "ROADMAP",
+    "letters": 7,
+    "definition": "A plan showing what happens when",
+    "example": "It's on the roadmap, just past the edge of the map."
+  },
+  {
+    "puzzle": 42,
+    "tier": "executive",
+    "word": "POSTMORTEM",
+    "letters": 10,
+    "definition": "A review of what went wrong",
+    "example": "The postmortem found the project was dead on arrival."
+  },
+  {
+    "puzzle": 43,
+    "tier": "easy",
     "word": "CHURN",
     "letters": 5,
     "definition": "The rate at which customers or staff leave",
     "example": "Churn is down, mostly because everyone has already left."
   },
   {
-    "puzzle": 79,
-    "word": "BACKLOG",
+    "puzzle": 43,
+    "tier": "standard",
+    "word": "WEBINAR",
     "letters": 7,
-    "definition": "A list of work waiting to be done",
-    "example": "Your request is in the backlog, just below 'clean up backlog.'"
+    "definition": "A seminar on the internet, cameras off",
+    "example": "Join our webinar on avoiding webinars."
   },
   {
-    "puzzle": 80,
+    "puzzle": 43,
+    "tier": "executive",
+    "word": "TAILWINDS",
+    "letters": 9,
+    "definition": "Favorable conditions",
+    "example": "Our brilliant strategy was aided by tailwinds, also known as luck."
+  },
+  {
+    "puzzle": 44,
+    "tier": "easy",
+    "word": "GRIND",
+    "letters": 5,
+    "definition": "Long, repetitive, hard work",
+    "example": "Rise and grind. The grind won't grind itself."
+  },
+  {
+    "puzzle": 44,
+    "tier": "standard",
+    "word": "PUSHBACK",
+    "letters": 8,
+    "definition": "Disagreement or resistance",
+    "example": "We got some pushback on the pay cut, surprisingly."
+  },
+  {
+    "puzzle": 44,
+    "tier": "executive",
+    "word": "INITIATIVE",
+    "letters": 10,
+    "definition": "A new plan or project, usually with a logo",
+    "example": "The new initiative replaces last month's initiative."
+  },
+  {
+    "puzzle": 45,
+    "tier": "easy",
     "word": "RUNWAY",
     "letters": 6,
     "definition": "How long the money lasts at the current rate of spending",
     "example": "We have eighteen months of runway and one week of snacks."
   },
   {
-    "puzzle": 81,
-    "word": "RIGHTSIZE",
+    "puzzle": 45,
+    "tier": "standard",
+    "word": "SYNERGY",
+    "letters": 7,
+    "definition": "Combined effort that is supposedly greater than its parts",
+    "example": "Two teams merged for synergy and now share one stapler."
+  },
+  {
+    "puzzle": 45,
+    "tier": "executive",
+    "word": "ACTIONABLE",
+    "letters": 10,
+    "definition": "Specific enough that someone can act on it",
+    "example": "Love the passion, but can we get some actionable takeaways?"
+  },
+  {
+    "puzzle": 46,
+    "tier": "easy",
+    "word": "HUSTLE",
+    "letters": 6,
+    "definition": "Working very hard, sold as a lifestyle",
+    "example": "Our culture rewards hustle and punishes weekends."
+  },
+  {
+    "puzzle": 46,
+    "tier": "standard",
+    "word": "BACKLOG",
+    "letters": 7,
+    "definition": "A list of work waiting to be done",
+    "example": "Your request is in the backlog, just below 'clean up backlog.'"
+  },
+  {
+    "puzzle": 46,
+    "tier": "executive",
+    "word": "FACILITATE",
+    "letters": 10,
+    "definition": "To make something easier, usually a meeting",
+    "example": "I'll facilitate, which means I'll hold the marker."
+  },
+  {
+    "puzzle": 47,
+    "tier": "easy",
+    "word": "NINJA",
+    "letters": 5,
+    "definition": "A job-ad word for a skilled worker",
+    "example": "Seeking an Excel ninja, paid in exposure."
+  },
+  {
+    "puzzle": 47,
+    "tier": "standard",
+    "word": "UPLEVEL",
+    "letters": 7,
+    "definition": "To raise the quality of something",
+    "example": "Let's uplevel this from 'bad' to 'fine'."
+  },
+  {
+    "puzzle": 47,
+    "tier": "executive",
+    "word": "HEADWINDS",
     "letters": 9,
-    "definition": "To cut staff, said gently",
-    "example": "We're rightsizing the team to a size of you."
+    "definition": "Obstacles or unfavorable conditions",
+    "example": "We faced headwinds, namely customers not buying things."
   },
   {
-    "puzzle": 82,
-    "word": "ESCALATE",
-    "letters": 8,
-    "definition": "To pass a problem up to someone more senior",
-    "example": "I've escalated your complaint to the plant in my office."
-  },
-  {
-    "puzzle": 83,
+    "puzzle": 48,
+    "tier": "easy",
     "word": "SYNC",
     "letters": 4,
     "definition": "A short meeting to share updates",
     "example": "Quick sync? I've booked us for ninety minutes."
   },
   {
-    "puzzle": 84,
+    "puzzle": 48,
+    "tier": "standard",
+    "word": "ESCALATE",
+    "letters": 8,
+    "definition": "To pass a problem up to someone more senior",
+    "example": "I've escalated your complaint to the plant in my office."
+  },
+  {
+    "puzzle": 48,
+    "tier": "executive",
+    "word": "THROUGHPUT",
+    "letters": 10,
+    "definition": "How much work gets done in a period",
+    "example": "To boost throughput, we added three status meetings."
+  },
+  {
+    "puzzle": 49,
+    "tier": "easy",
+    "word": "GURU",
+    "letters": 4,
+    "definition": "A self-declared expert",
+    "example": "Our social media guru has eleven followers."
+  },
+  {
+    "puzzle": 49,
+    "tier": "standard",
     "word": "OFFSITE",
     "letters": 7,
     "definition": "A team event held away from the office",
     "example": "This year's offsite is in the parking lot, which is technically off site."
   },
   {
-    "puzzle": 85,
-    "word": "GUARDRAILS",
+    "puzzle": 49,
+    "tier": "executive",
+    "word": "BRAINSTORM",
     "letters": 10,
-    "definition": "Rules that keep work within safe limits",
-    "example": "We've added so many guardrails that nobody can move."
+    "definition": "To come up with ideas as a group",
+    "example": "Let's brainstorm, but only ideas I already had."
   },
   {
-    "puzzle": 86,
+    "puzzle": 50,
+    "tier": "easy",
     "word": "HUDDLE",
     "letters": 6,
     "definition": "A brief, informal meeting",
     "example": "Let's huddle in the stairwell. Every room is booked by other huddles."
   },
   {
-    "puzzle": 87,
+    "puzzle": 50,
+    "tier": "standard",
+    "word": "TRACTION",
+    "letters": 8,
+    "definition": "Evidence that something is catching on",
+    "example": "The idea has traction. Two people liked it."
+  },
+  {
+    "puzzle": 50,
+    "tier": "executive",
+    "word": "SKUNKWORKS",
+    "letters": 10,
+    "definition": "A small, secret team building something new",
+    "example": "The skunkworks project is a better coffee machine."
+  },
+  {
+    "puzzle": 51,
+    "tier": "easy",
+    "word": "CRUNCH",
+    "letters": 6,
+    "definition": "A stretch of extreme overtime before a deadline",
+    "example": "We're in crunch, so dinner is a granola bar."
+  },
+  {
+    "puzzle": 51,
+    "tier": "standard",
     "word": "MOONSHOT",
     "letters": 8,
     "definition": "A hugely ambitious project that probably won't work",
     "example": "Our moonshot is getting the printer working by Q4."
   },
   {
-    "puzzle": 88,
-    "word": "UPSKILL",
-    "letters": 7,
-    "definition": "To teach employees new skills",
-    "example": "We're upskilling you so you can do two more jobs."
-  },
-  {
-    "puzzle": 89,
-    "word": "HEADCOUNT",
+    "puzzle": 51,
+    "tier": "executive",
+    "word": "RIGHTSIZE",
     "letters": 9,
-    "definition": "The number of people a company employs",
-    "example": "Headcount is frozen, but you're welcome to clone yourself."
+    "definition": "To cut staff, said gently",
+    "example": "We're rightsizing the team to a size of you."
   },
   {
-    "puzzle": 90,
+    "puzzle": 52,
+    "tier": "easy",
     "word": "REORG",
     "letters": 5,
     "definition": "A reorganization of a company or team",
     "example": "Don't unpack your desk. There's another reorg on Tuesday."
   },
   {
-    "puzzle": 91,
+    "puzzle": 52,
+    "tier": "standard",
+    "word": "UPSKILL",
+    "letters": 7,
+    "definition": "To teach employees new skills",
+    "example": "We're upskilling you so you can do two more jobs."
+  },
+  {
+    "puzzle": 52,
+    "tier": "executive",
+    "word": "COMPLIANCE",
+    "letters": 10,
+    "definition": "Following the rules, documented in triplicate",
+    "example": "Compliance requires a form to request the form."
+  },
+  {
+    "puzzle": 53,
+    "tier": "easy",
+    "word": "SHIP",
+    "letters": 4,
+    "definition": "To release a product",
+    "example": "Ship it now, fix it in the apology."
+  },
+  {
+    "puzzle": 53,
+    "tier": "standard",
     "word": "TIMEBOX",
     "letters": 7,
     "definition": "To give a task a fixed amount of time",
     "example": "Let's timebox this to five minutes, then run over by an hour."
   },
   {
-    "puzzle": 92,
-    "word": "PIPELINE",
-    "letters": 8,
-    "definition": "Upcoming deals, projects or candidates",
-    "example": "The pipeline looks strong if you squint and stand far away."
+    "puzzle": 53,
+    "tier": "executive",
+    "word": "GUARDRAILS",
+    "letters": 10,
+    "definition": "Rules that keep work within safe limits",
+    "example": "We've added so many guardrails that nobody can move."
   },
   {
-    "puzzle": 93,
+    "puzzle": 54,
+    "tier": "easy",
     "word": "GAMIFY",
     "letters": 6,
     "definition": "To add game elements to make something more engaging",
     "example": "We gamified expense reports. Nobody has won."
   },
   {
-    "puzzle": 94,
-    "word": "WHITESPACE",
-    "letters": 10,
-    "definition": "An untapped gap in the market",
-    "example": "We found whitespace in the market. It turned out to be a typo."
-  },
-  {
-    "puzzle": 95,
-    "word": "BLOCKER",
-    "letters": 7,
-    "definition": "Something stopping work from moving forward",
-    "example": "My main blocker is this meeting about blockers."
-  },
-  {
-    "puzzle": 96,
-    "word": "LEARNINGS",
-    "letters": 9,
-    "definition": "Lessons, but longer",
-    "example": "Our key learning from the failure is that we should have learned."
-  },
-  {
-    "puzzle": 97,
-    "word": "FLYWHEEL",
+    "puzzle": 54,
+    "tier": "standard",
+    "word": "OVERHEAD",
     "letters": 8,
-    "definition": "A cycle where each success feeds the next",
-    "example": "Our growth flywheel is mostly Dave pushing it by hand."
+    "definition": "Ongoing business costs, often people",
+    "example": "To cut overhead, we removed the overhead lights."
   },
   {
-    "puzzle": 98,
+    "puzzle": 54,
+    "tier": "executive",
+    "word": "WATERFALL",
+    "letters": 9,
+    "definition": "A plan where each step waits for the last",
+    "example": "We're agile now, in a waterfall sort of way."
+  },
+  {
+    "puzzle": 55,
+    "tier": "easy",
+    "word": "ACTION",
+    "letters": 6,
+    "definition": "To act on something, used as a verb",
+    "example": "Please action this action item by end of day."
+  },
+  {
+    "puzzle": 55,
+    "tier": "standard",
+    "word": "PIPELINE",
+    "letters": 8,
+    "definition": "Upcoming deals, projects or candidates",
+    "example": "The pipeline looks strong if you squint and stand far away."
+  },
+  {
+    "puzzle": 55,
+    "tier": "executive",
+    "word": "HEADCOUNT",
+    "letters": 9,
+    "definition": "The number of people a company employs",
+    "example": "Headcount is frozen, but you're welcome to clone yourself."
+  },
+  {
+    "puzzle": 56,
+    "tier": "easy",
     "word": "SPRINT",
     "letters": 6,
     "definition": "A short, fixed stretch of focused work",
     "example": "This sprint is a marathon with extra standups."
   },
   {
-    "puzzle": 99,
+    "puzzle": 56,
+    "tier": "standard",
+    "word": "BLOCKER",
+    "letters": 7,
+    "definition": "Something stopping work from moving forward",
+    "example": "My main blocker is this meeting about blockers."
+  },
+  {
+    "puzzle": 56,
+    "tier": "executive",
+    "word": "HACKATHON",
+    "letters": 9,
+    "definition": "An event to build things fast, often overnight",
+    "example": "The hackathon prize is a second hackathon."
+  },
+  {
+    "puzzle": 57,
+    "tier": "easy",
+    "word": "FLAG",
+    "letters": 4,
+    "definition": "To point out a possible problem",
+    "example": "Just flagging that I flagged this last week."
+  },
+  {
+    "puzzle": 57,
+    "tier": "standard",
+    "word": "FORECAST",
+    "letters": 8,
+    "definition": "A prediction, usually optimistic",
+    "example": "The forecast is sunny. The actuals are not."
+  },
+  {
+    "puzzle": 57,
+    "tier": "executive",
+    "word": "WHITESPACE",
+    "letters": 10,
+    "definition": "An untapped gap in the market",
+    "example": "We found whitespace in the market. It turned out to be a typo."
+  },
+  {
+    "puzzle": 58,
+    "tier": "easy",
+    "word": "ASYNC",
+    "letters": 5,
+    "definition": "Work that doesn't happen at the same time",
+    "example": "Let's discuss going async in this live meeting."
+  },
+  {
+    "puzzle": 58,
+    "tier": "standard",
+    "word": "FLYWHEEL",
+    "letters": 8,
+    "definition": "A cycle where each success feeds the next",
+    "example": "Our growth flywheel is mostly Dave pushing it by hand."
+  },
+  {
+    "puzzle": 58,
+    "tier": "executive",
+    "word": "LEADERSHIP",
+    "letters": 10,
+    "definition": "The skill of leading, often taught in a workshop",
+    "example": "Leadership is knowing the meeting could have been an email."
+  },
+  {
+    "puzzle": 59,
+    "tier": "easy",
+    "word": "LEGACY",
+    "letters": 6,
+    "definition": "Old systems nobody dares to touch",
+    "example": "The legacy code was written by someone who left in 1998."
+  },
+  {
+    "puzzle": 59,
+    "tier": "standard",
     "word": "PLAYBOOK",
     "letters": 8,
     "definition": "A standard set of steps for a situation",
     "example": "The playbook says that, when in doubt, consult the playbook."
   },
   {
-    "puzzle": 100,
+    "puzzle": 59,
+    "tier": "executive",
+    "word": "LEARNINGS",
+    "letters": 9,
+    "definition": "Lessons, but longer",
+    "example": "Our key learning from the failure is that we should have learned."
+  },
+  {
+    "puzzle": 60,
+    "tier": "easy",
     "word": "SUNSET",
     "letters": 6,
     "definition": "To phase out a product, project or role",
     "example": "We're sunsetting this game. Please clock out on your way past."
+  },
+  {
+    "puzzle": 60,
+    "tier": "standard",
+    "word": "OFFBOARD",
+    "letters": 8,
+    "definition": "To process someone leaving a company",
+    "example": "IT offboarded me before I finished my resignation email."
+  },
+  {
+    "puzzle": 60,
+    "tier": "executive",
+    "word": "TRANSITION",
+    "letters": 10,
+    "definition": "A change from one state to another, said softly",
+    "example": "You're transitioning out of the company, effective now."
   }
 ]
